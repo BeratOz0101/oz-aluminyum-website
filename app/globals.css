@@ -1,0 +1,381 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f4f6f8;
+  --foreground: #1a1f26;
+  --muted: #4a5563;
+  --surface: #ffffff;
+  --surface-muted: #e8ecf0;
+  --border: #c9d1db;
+  --accent: #2a5670;
+  --accent-strong: #1a3a4c;
+  --metal-1: #d0d7df;
+  --metal-2: #a8b4c2;
+  --metal-3: #647484;
+  --ink: #12161c;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-metal-1: var(--metal-1);
+  --color-metal-2: var(--metal-2);
+  --color-metal-3: var(--metal-3);
+  --color-ink: var(--ink);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 28%, white);
+  color: var(--ink);
+}
+
+.font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+
+/* Brushed-metal atmosphere for industrial surfaces */
+.metal-panel {
+  background:
+    linear-gradient(
+      115deg,
+      #dfe5eb 0%,
+      #f7f9fb 18%,
+      #b8c2cd 36%,
+      #eef2f6 52%,
+      #9eabb8 70%,
+      #e4e9ef 88%,
+      #c5ced8 100%
+    );
+}
+
+/* Homepage hero — architectural photography + graphite overlays */
+.home-hero {
+  background-color: #12161c;
+}
+
+.home-hero__media {
+  z-index: 0;
+}
+
+.home-hero__photo {
+  transform: scale(1.02);
+}
+
+.home-hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      105deg,
+      rgba(10, 14, 20, 0.94) 0%,
+      rgba(14, 20, 28, 0.86) 26%,
+      rgba(18, 26, 36, 0.52) 50%,
+      rgba(22, 32, 44, 0.28) 70%,
+      rgba(16, 24, 34, 0.48) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(8, 12, 18, 0.55) 0%,
+      transparent 24%,
+      transparent 62%,
+      rgba(10, 14, 20, 0.62) 100%
+    );
+}
+
+.home-hero__wash {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 52% 44% at 14% 30%, rgba(70, 95, 125, 0.18), transparent 72%),
+    radial-gradient(ellipse 42% 50% at 88% 68%, rgba(36, 78, 110, 0.16), transparent 68%),
+    radial-gradient(ellipse 36% 30% at 62% 48%, rgba(180, 140, 90, 0.06), transparent 70%);
+  pointer-events: none;
+}
+
+.home-hero__vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(12, 15, 19, 0.35) 0%, transparent 48%),
+    linear-gradient(0deg, rgba(12, 15, 19, 0.3) 0%, transparent 24%, transparent 80%, rgba(12, 15, 19, 0.2) 100%);
+  pointer-events: none;
+}
+
+.home-hero__fine-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.14;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(90deg, transparent 0%, black 40%, black 100%);
+  pointer-events: none;
+}
+
+.home-hero__content {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero__photo {
+    transform: none;
+  }
+}
+
+/* Inner-page heroes — same graphite language, more compact than home */
+.page-hero {
+  background-color: #12161c;
+}
+
+.page-hero__media {
+  z-index: 0;
+}
+
+.page-hero__photo {
+  transform: scale(1.03);
+}
+
+.page-hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      105deg,
+      rgba(12, 15, 19, 0.62) 0%,
+      rgba(18, 22, 28, 0.38) 36%,
+      rgba(21, 27, 35, 0.16) 62%,
+      rgba(18, 24, 32, 0.08) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(12, 15, 19, 0.18) 0%,
+      transparent 28%,
+      transparent 72%,
+      rgba(12, 15, 19, 0.22) 100%
+    );
+}
+
+.page-hero__grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.16;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(90deg, transparent 0%, black 38%, black 100%);
+}
+
+.image-fallback {
+  background-color: #1a2129;
+  background-image:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.03) 0%, transparent 42%, rgba(255, 255, 255, 0.02) 100%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: auto, 28px 28px, 28px 28px;
+}
+
+.catalog-row .catalog-row__media img,
+.portfolio-item .portfolio-item__media img {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.catalog-row:hover .catalog-row__media img,
+.portfolio-item:hover .portfolio-item__media img {
+  transform: scale(1.035);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-hero__photo {
+    transform: none;
+  }
+
+  .catalog-row .catalog-row__media img,
+  .portfolio-item .portfolio-item__media img,
+  .catalog-row:hover .catalog-row__media img,
+  .portfolio-item:hover .portfolio-item__media img {
+    transform: none;
+    transition: none;
+  }
+}
+
+.grid-lines {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.extrusion-pattern {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent 14px,
+    rgba(18, 22, 28, 0.04) 14px,
+    rgba(18, 22, 28, 0.04) 16px,
+    transparent 16px,
+    transparent 28px,
+    rgba(18, 22, 28, 0.07) 28px,
+    rgba(18, 22, 28, 0.07) 32px
+  );
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-delay-1 {
+  animation-delay: 0.08s;
+}
+
+.animate-delay-2 {
+  animation-delay: 0.16s;
+}
+
+.animate-delay-3 {
+  animation-delay: 0.24s;
+}
+
+.animate-delay-4 {
+  animation-delay: 0.32s;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal--in {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: auto;
+}
+
+/* Subtle card lift on hover */
+.card-lift {
+  transition:
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-lift:hover {
+  transform: translateY(-2px);
+}
+
+.btn-motion {
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.18s ease,
+    opacity 0.2s ease;
+}
+
+.btn-motion:hover {
+  transform: translateY(-1px);
+}
+
+.btn-motion:active {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-up {
+    animation: none;
+  }
+
+  .reveal,
+  .reveal--in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+
+  .card-lift,
+  .card-lift:hover,
+  .btn-motion,
+  .btn-motion:hover,
+  .btn-motion:active {
+    transform: none;
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+}
+
+/* Screen-reader-only utility (skip link + a11y) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.sr-only:focus {
+  position: absolute;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
