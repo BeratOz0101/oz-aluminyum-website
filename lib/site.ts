@@ -347,7 +347,7 @@ export const contactInfo = {
   },
   email: "ozaluminyum_61@hotmail.com",
   address:
-    "Sırrıpaşa Mah. Öğretmenler Cad. Hıcret Camıı No: 22 D: A 41900 Derince / Kocaeli",
+    "Sırrıpaşa Mah. Öğretmenler Cad. Hicret Cami altı No: 22 D: A 41900 Derince / Kocaeli",
   city: "Kocaeli",
   district: "Derince",
   workingHours: {

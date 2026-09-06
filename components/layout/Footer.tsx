@@ -18,10 +18,10 @@ export function Footer() {
         <div className="grid gap-10 sm:grid-cols-2 sm:gap-10 md:grid-cols-12 md:gap-8">
           <div className="sm:col-span-2 md:col-span-5 lg:col-span-6">
             <Image
-              src={brand.lockup.src}
+              src={brand.lockupHeader.src}
               alt={siteConfig.name}
-              width={brand.lockup.width}
-              height={brand.lockup.height}
+              width={brand.lockupHeader.width}
+              height={brand.lockupHeader.height}
               className="h-9 w-auto sm:h-10 lg:h-11"
               sizes="300px"
             />
