@@ -13,13 +13,32 @@
  */
 
 /**
- * Homepage hero background — luxury villa photograph.
+ * Homepage hero background — daylight architectural facade (systems company).
  */
 export const heroBackground = {
   src: "/images/hero/home-hero-villa.jpg",
   alt: "",
-  /** Crop focus: villa architecture + aluminum/glass volumes */
-  objectPosition: "center 45%",
+  /** Building mass right; calm sky/wall left for typography */
+  objectPosition: "72% 48%",
+} as const;
+
+/**
+ * Scroll storytelling — three visually distinct stages:
+ * Architecture (whole building) → System (glazing) → Detail (profile).
+ */
+export const xrayStages = {
+  architecture: {
+    src: "/images/home/xray-architecture.jpg",
+    objectPosition: "center 45%",
+  },
+  system: {
+    src: "/images/home/xray-system.jpg",
+    objectPosition: "center 48%",
+  },
+  detail: {
+    src: "/images/home/xray-detail.jpg",
+    objectPosition: "center 50%",
+  },
 } as const;
 
 /**

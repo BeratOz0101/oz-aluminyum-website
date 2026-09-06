@@ -7,6 +7,7 @@ import { aboutDetailImage, aboutSupportImage } from "@/lib/media";
 import {
   brandSystems,
   companyAbout,
+  contactInfo,
   coreValues,
   siteConfig,
 } from "@/lib/site";
@@ -32,6 +33,7 @@ export default function AboutPage() {
         title="Hakkımızda"
         description={`${siteConfig.foundedYear}'dan beri ${siteConfig.foundedIn} / Derince merkezli; ${siteConfig.serviceRegion}'nde alüminyum ve PVC sistem çözümleri.`}
         heroImage="hakkimizda"
+        indexLabel="02 / 05"
       />
 
       <Section
@@ -85,9 +87,8 @@ export default function AboutPage() {
               <div className="h-px w-12 bg-metal-2" aria-hidden />
               <p>{companyAbout.founding}</p>
               <p>
-                Fabrika ve ofis adresimiz: Sırrıpaşa Mah. Öğretmenler Cad. No:
-                28/A Derince / KOCAELİ. Hizmet bölgemiz{" "}
-                {siteConfig.serviceRegion}’dir.
+                Fabrika ve ofis adresimiz: {contactInfo.address}. Hizmet
+                bölgemiz {siteConfig.serviceRegion}’dir.
               </p>
             </div>
           </Reveal>

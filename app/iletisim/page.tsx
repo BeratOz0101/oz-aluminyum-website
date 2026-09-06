@@ -31,6 +31,7 @@ export default function ContactPage() {
         title="Bize ulaşın"
         description="Teklif, teknik bilgi ve ürün danışmanlığı için telefon, WhatsApp veya e-posta."
         heroImage="iletisim"
+        indexLabel="05 / 05"
       />
 
       <Section
@@ -162,6 +163,42 @@ export default function ContactPage() {
             </div>
           </Reveal>
         </div>
+      </Section>
+
+      <Section
+        eyebrow="Konum"
+        title="Bizi bulun"
+        description={contactInfo.address}
+        tone="muted"
+      >
+        <Reveal>
+          <div className="overflow-hidden border border-border bg-surface">
+            <div className="relative h-[280px] w-full sm:h-[360px] lg:h-[460px]">
+              <iframe
+                title={`${siteConfig.name} konum haritası`}
+                src={`https://maps.google.com/maps?q=${encodeURIComponent(contactInfo.address)}&z=16&output=embed`}
+                className="absolute inset-0 h-full w-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
+            <div className="flex flex-col gap-4 border-t border-border px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-6">
+              <p className="max-w-xl text-sm leading-[1.7] text-muted">
+                {contactInfo.address}
+              </p>
+              <a
+                href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(contactInfo.address)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Google Haritalar’da yol tarifi al"
+                className="btn-motion inline-flex min-h-11 shrink-0 touch-manipulation items-center justify-center border border-ink/20 bg-ink px-5 text-[0.72rem] font-semibold tracking-[0.16em] text-white uppercase hover:bg-ink/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:px-6"
+              >
+                Yol tarifi al
+              </a>
+            </div>
+          </div>
+        </Reveal>
       </Section>
     </>
   );

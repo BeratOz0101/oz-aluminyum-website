@@ -30,6 +30,7 @@ export default function ProjectsPage() {
         title="Projeler"
         description="Uygulama referanslarımızdan seçili örnekler."
         heroImage="projeler"
+        indexLabel="04 / 05"
       />
 
       <Section

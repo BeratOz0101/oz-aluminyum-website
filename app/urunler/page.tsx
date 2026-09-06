@@ -27,6 +27,7 @@ export default function ProductsPage() {
         title="Ürünler"
         description="Alüminyum ve PVC doğrama, cephe, bahçe sistemleri ve tamamlayıcı uygulamalar."
         heroImage="urunler"
+        indexLabel="03 / 05"
       />
 
       <Section

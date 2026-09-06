@@ -1,75 +1,88 @@
 import Link from "next/link";
 import { ProductImage } from "@/components/media/SiteImage";
 import { Reveal } from "@/components/motion/Reveal";
-import { Section } from "@/components/ui/Section";
+import { Container } from "@/components/ui/Container";
 import { productCategories } from "@/lib/site";
 
 export function HomeProducts() {
   return (
-    <Section
-      tone="muted"
-      eyebrow="Ürünler"
-      title="Ürün ve hizmetlerimiz"
-      description="Alüminyum ve PVC doğrama, cephe, bahçe sistemleri ve tamamlayıcı uygulamalar."
-    >
-      <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
-        {productCategories.map((category, index) => {
-          const number = String(index + 1).padStart(2, "0");
+    <section className="border-t border-border bg-surface-muted/40">
+      <Container className="py-16 sm:py-24 lg:py-28">
+        <Reveal>
+          <div className="mb-12 flex flex-col gap-6 border-b border-border pb-10 sm:mb-14 sm:flex-row sm:items-end sm:justify-between lg:mb-16">
+            <div className="max-w-2xl">
+              <p className="text-[0.65rem] font-semibold tracking-[0.28em] text-accent uppercase">
+                Sistem kataloğu
+              </p>
+              <h2 className="font-display mt-4 text-3xl tracking-tight text-ink sm:text-4xl lg:text-5xl">
+                Ürün ve hizmetlerimiz
+              </h2>
+              <p className="mt-4 max-w-xl text-sm leading-[1.75] text-muted sm:text-base">
+                Alüminyum ve PVC doğrama, cephe, bahçe sistemleri ve tamamlayıcı
+                uygulamalar.
+              </p>
+            </div>
+            <Link
+              href="/urunler"
+              className="inline-flex min-h-11 items-center gap-3 text-[0.72rem] font-semibold tracking-[0.16em] text-accent uppercase transition-colors hover:text-accent-strong"
+            >
+              Tüm katalog
+              <span className="flex h-8 w-8 items-center justify-center border border-border text-sm" aria-hidden>
+                →
+              </span>
+            </Link>
+          </div>
+        </Reveal>
 
-          return (
-            <Reveal key={category.slug} delayMs={(index % 3) * 60}>
-              <Link
-                href={`/urunler#${category.slug}`}
-                className="card-lift group flex min-w-0 flex-col border border-border bg-surface hover:border-metal-3 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden border-b border-border">
-                  <ProductImage
-                    src={category.image}
-                    alt={`${category.title} görseli`}
-                    className="absolute inset-0 size-full"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  />
-                </div>
+        <div className="space-y-0 divide-y divide-border border-y border-border">
+          {productCategories.map((category, index) => {
+            const number = String(index + 1).padStart(2, "0");
+            const reverse = index % 2 === 1;
 
-                <div className="flex flex-1 flex-col px-4 py-5 sm:px-7 sm:py-7">
-                  <div className="flex items-center justify-between gap-3 sm:gap-4">
-                    <span className="font-display text-[0.7rem] font-semibold tracking-[0.28em] text-metal-3 uppercase">
-                      {number}
-                    </span>
-                    <span
-                      className="h-px min-w-0 flex-1 bg-border transition-colors duration-200 group-hover:bg-metal-2"
-                      aria-hidden
-                    />
-                    <span className="shrink-0 text-[0.65rem] font-semibold tracking-[0.18em] text-muted uppercase">
-                      Sistem
-                    </span>
-                  </div>
-
-                  <h3 className="font-display mt-4 text-[1.25rem] leading-snug tracking-tight text-ink sm:mt-6 sm:text-2xl">
-                    {category.title}
-                  </h3>
-
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-muted sm:mt-3.5 sm:text-[0.9375rem] sm:leading-[1.7]">
-                    {category.description}
-                  </p>
-
-                  <div className="mt-6 flex items-center justify-between border-t border-border pt-4 sm:mt-8">
-                    <span className="text-[0.72rem] font-semibold tracking-[0.14em] text-accent uppercase transition-colors duration-200 group-hover:text-accent-strong sm:text-[0.75rem] sm:tracking-[0.16em]">
+            return (
+              <Reveal key={category.slug} delayMs={(index % 3) * 40}>
+                <Link
+                  href={`/urunler#${category.slug}`}
+                  className={`group grid min-w-0 gap-0 lg:grid-cols-12 ${
+                    reverse ? "lg:[&>*:first-child]:order-2" : ""
+                  }`}
+                >
+                  <div
+                    className={`flex flex-col justify-center px-0 py-8 sm:py-10 lg:col-span-5 lg:py-12 ${
+                      reverse ? "lg:pl-10" : "lg:pr-10"
+                    }`}
+                  >
+                    <div className="flex items-center gap-4">
+                      <span className="font-display text-[0.7rem] font-semibold tracking-[0.28em] text-metal-3 uppercase">
+                        {number}
+                      </span>
+                      <span className="h-px min-w-0 flex-1 bg-border" aria-hidden />
+                    </div>
+                    <h3 className="font-display mt-5 text-2xl tracking-tight text-ink transition-colors group-hover:text-accent-strong sm:text-3xl">
+                      {category.title}
+                    </h3>
+                    <p className="mt-3 max-w-md text-sm leading-[1.75] text-muted sm:text-[0.975rem]">
+                      {category.description}
+                    </p>
+                    <p className="mt-6 text-[0.68rem] font-semibold tracking-[0.18em] text-accent uppercase">
                       İncele
-                    </span>
-                    <span
-                      className="flex h-9 w-9 items-center justify-center border border-border text-sm text-metal-3 transition-[border-color,color,background-color] duration-200 group-hover:border-accent group-hover:bg-accent group-hover:text-white sm:h-8 sm:w-8"
-                      aria-hidden
-                    >
-                      →
-                    </span>
+                    </p>
                   </div>
-                </div>
-              </Link>
-            </Reveal>
-          );
-        })}
-      </div>
-    </Section>
+
+                  <div className="relative aspect-[16/10] overflow-hidden lg:col-span-7 lg:aspect-auto lg:min-h-[18rem]">
+                    <ProductImage
+                      src={category.image}
+                      alt={`${category.title} görseli`}
+                      className="media-zoom absolute inset-0 size-full"
+                      sizes="(max-width: 1024px) 100vw, 58vw"
+                    />
+                  </div>
+                </Link>
+              </Reveal>
+            );
+          })}
+        </div>
+      </Container>
+    </section>
   );
 }

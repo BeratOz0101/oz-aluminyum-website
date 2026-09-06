@@ -13,7 +13,8 @@ import {
 export function Footer() {
   return (
     <footer className="overflow-x-clip border-t border-white/10 bg-ink text-metal-1">
-      <Container className="py-12 sm:py-16 lg:py-20">
+      <Container className="py-14 sm:py-16 lg:py-20">
+        <div className="mb-12 h-px w-full bg-gradient-to-r from-white/20 via-white/10 to-transparent" aria-hidden />
         <div className="grid gap-10 sm:grid-cols-2 sm:gap-10 md:grid-cols-12 md:gap-8">
           <div className="sm:col-span-2 md:col-span-5 lg:col-span-6">
             <Image
@@ -21,11 +22,10 @@ export function Footer() {
               alt={siteConfig.name}
               width={brand.lockup.width}
               height={brand.lockup.height}
-              className="h-10 w-auto sm:h-11 lg:h-12"
-              sizes="320px"
+              className="h-9 w-auto sm:h-10 lg:h-11"
+              sizes="300px"
             />
-            <div className="mt-4 h-px w-12 bg-white/20" aria-hidden />
-            <p className="mt-4 max-w-sm text-sm leading-[1.7] text-metal-1 sm:mt-5">
+            <p className="mt-5 max-w-sm text-sm leading-[1.75] text-metal-1">
               {siteConfig.tagline}. {siteConfig.foundedYear}
               ’dan beri {siteConfig.foundedIn} / Derince.
             </p>

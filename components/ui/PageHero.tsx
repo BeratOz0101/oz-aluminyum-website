@@ -6,8 +6,9 @@ type PageHeroProps = {
   eyebrow: string;
   title: string;
   description: string;
-  /** Which page hero image to use */
   heroImage?: PageHeroKey;
+  /** Optional page index label e.g. 02 / 05 */
+  indexLabel?: string;
 };
 
 export function PageHero({
@@ -15,6 +16,7 @@ export function PageHero({
   title,
   description,
   heroImage = "hakkimizda",
+  indexLabel,
 }: PageHeroProps) {
   const img = pageHeroImages[heroImage];
 
@@ -34,61 +36,29 @@ export function PageHero({
       <div className="page-hero__overlay" aria-hidden />
       <div className="page-hero__grid" aria-hidden />
 
-      <svg
-        className="pointer-events-none absolute inset-0 z-[1] hidden h-full w-full opacity-[0.1] md:block"
-        aria-hidden
-        xmlns="http://www.w3.org/2000/svg"
-        preserveAspectRatio="xMaxYMid slice"
-      >
-        <defs>
-          <linearGradient id="page-hero-line" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
-            <stop offset="20%" stopColor="#ffffff" stopOpacity="0.5" />
-            <stop offset="80%" stopColor="#ffffff" stopOpacity="0.5" />
-            <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <line
-          x1="76%"
-          y1="10%"
-          x2="76%"
-          y2="90%"
-          stroke="url(#page-hero-line)"
-          strokeWidth="1"
-        />
-        <line
-          x1="84%"
-          y1="18%"
-          x2="84%"
-          y2="82%"
-          stroke="url(#page-hero-line)"
-          strokeWidth="1"
-        />
-        <line
-          x1="91%"
-          y1="26%"
-          x2="91%"
-          y2="74%"
-          stroke="url(#page-hero-line)"
-          strokeWidth="1"
-        />
-      </svg>
-
-      <Container className="relative z-[2] py-16 sm:py-20 lg:py-24">
-        <div className="max-w-3xl">
-          <div
-            className="animate-fade-up mb-6 h-px w-12 bg-gradient-to-r from-metal-1 to-transparent sm:mb-8 sm:w-14"
-            aria-hidden
-          />
-          <p className="animate-fade-up animate-delay-1 text-[0.65rem] font-semibold tracking-[0.22em] text-metal-1/90 uppercase sm:text-[0.7rem] sm:tracking-[0.28em] md:text-xs md:tracking-[0.32em]">
-            {eyebrow}
-          </p>
-          <h1 className="animate-fade-up animate-delay-2 font-display mt-3 text-[clamp(2.1rem,6.5vw,3.75rem)] leading-[1.08] tracking-[-0.03em] break-words text-white sm:mt-4">
-            {title}
-          </h1>
-          <p className="animate-fade-up animate-delay-3 mt-4 max-w-2xl text-[0.975rem] leading-[1.7] text-metal-1 sm:mt-5 sm:text-lg sm:leading-[1.8]">
-            {description}
-          </p>
+      <Container className="relative z-[2] py-20 sm:py-24 lg:py-28">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
+          <div className="max-w-3xl lg:col-span-8">
+            <div className="mb-6 flex items-center gap-4">
+              <span className="h-px w-10 bg-metal-1/60 sm:w-12" aria-hidden />
+              <p className="text-[0.65rem] font-semibold tracking-[0.28em] text-metal-1 uppercase">
+                {eyebrow}
+              </p>
+            </div>
+            <h1 className="font-display text-[clamp(2.5rem,8vw,5rem)] leading-[0.95] tracking-[-0.035em] text-white">
+              {title}
+            </h1>
+            <p className="mt-5 max-w-xl text-sm leading-[1.8] text-metal-1 sm:mt-6 sm:text-base sm:leading-[1.85]">
+              {description}
+            </p>
+          </div>
+          {indexLabel ? (
+            <div className="hidden lg:col-span-4 lg:flex lg:justify-end">
+              <p className="font-display text-[0.7rem] tracking-[0.28em] text-metal-2 uppercase">
+                {indexLabel}
+              </p>
+            </div>
+          ) : null}
         </div>
       </Container>
     </section>

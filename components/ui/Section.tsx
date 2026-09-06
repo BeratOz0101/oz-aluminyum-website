@@ -15,7 +15,7 @@ type SectionProps = {
 
 const toneClasses = {
   default: "bg-background text-foreground",
-  muted: "bg-surface-muted/70 text-foreground",
+  muted: "bg-surface-muted/60 text-foreground",
   ink: "bg-ink text-white",
 } as const;
 
@@ -32,15 +32,15 @@ export function Section({
   return (
     <section
       id={id}
-      className={`relative overflow-x-clip py-14 sm:py-20 lg:py-24 ${toneClasses[tone]} ${className}`}
+      className={`relative overflow-x-clip py-16 sm:py-24 lg:py-28 ${toneClasses[tone]} ${className}`}
     >
       <Container className={containerClassName}>
         {(eyebrow || title || description) && (
-          <Reveal className="mb-8 max-w-2xl sm:mb-10 lg:mb-12">
+          <Reveal className="mb-10 max-w-3xl sm:mb-12 lg:mb-14">
             <header>
               {eyebrow ? (
                 <p
-                  className={`mb-3 text-[0.68rem] font-semibold tracking-[0.2em] uppercase sm:text-[0.7rem] sm:tracking-[0.22em] ${
+                  className={`mb-3 text-[0.65rem] font-semibold tracking-[0.28em] uppercase ${
                     tone === "ink" ? "text-metal-1" : "text-accent"
                   }`}
                 >
@@ -49,7 +49,7 @@ export function Section({
               ) : null}
               {title ? (
                 <h2
-                  className={`font-display text-[1.625rem] leading-[1.2] tracking-tight sm:text-3xl lg:text-4xl ${
+                  className={`font-display text-3xl leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl ${
                     tone === "ink" ? "text-white" : "text-ink"
                   }`}
                 >
@@ -58,7 +58,7 @@ export function Section({
               ) : null}
               {description ? (
                 <p
-                  className={`mt-3 text-[0.975rem] leading-[1.7] sm:mt-4 sm:text-lg sm:leading-[1.8] ${
+                  className={`mt-4 max-w-2xl text-sm leading-[1.8] sm:text-base sm:leading-[1.85] ${
                     tone === "ink" ? "text-metal-1" : "text-muted"
                   }`}
                 >

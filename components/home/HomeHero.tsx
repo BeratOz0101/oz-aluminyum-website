@@ -4,10 +4,16 @@ import { Container } from "@/components/ui/Container";
 import { heroBackground } from "@/lib/media";
 import { getWhatsAppUrl, siteConfig } from "@/lib/site";
 
+const journeyLabels = [
+  { label: "Mimari", active: true },
+  { label: "Sistem", active: false },
+  { label: "Detay", active: false },
+] as const;
+
 export function HomeHero() {
   return (
-    <section className="home-hero relative isolate overflow-hidden text-white">
-      <div className="home-hero__media absolute inset-0" aria-hidden>
+    <section className="home-hero relative isolate min-h-[100svh] overflow-hidden text-white">
+      <div className="absolute inset-0" aria-hidden>
         <Image
           src={heroBackground.src}
           alt={heroBackground.alt}
@@ -16,6 +22,7 @@ export function HomeHero() {
           sizes="100vw"
           className="home-hero__photo object-cover"
           style={{ objectPosition: heroBackground.objectPosition }}
+          quality={92}
         />
       </div>
 
@@ -24,88 +31,72 @@ export function HomeHero() {
       <div className="home-hero__vignette" aria-hidden />
       <div className="home-hero__fine-grid" aria-hidden />
 
+      {/* Construction lines — same language as HomeXray, quieter */}
       <svg
-        className="pointer-events-none absolute inset-0 z-[1] hidden h-full w-full opacity-[0.08] md:block"
+        className="pointer-events-none absolute inset-0 z-[1] hidden h-full w-full opacity-[0.22] md:block"
         aria-hidden
         xmlns="http://www.w3.org/2000/svg"
-        preserveAspectRatio="xMaxYMid slice"
+        preserveAspectRatio="none"
       >
         <defs>
-          <linearGradient id="hero-line" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id="hero-vline" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
-            <stop offset="18%" stopColor="#ffffff" stopOpacity="0.55" />
-            <stop offset="82%" stopColor="#ffffff" stopOpacity="0.55" />
+            <stop offset="14%" stopColor="#ffffff" stopOpacity="0.45" />
+            <stop offset="86%" stopColor="#ffffff" stopOpacity="0.45" />
             <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
           </linearGradient>
         </defs>
-        <g>
-          <line
-            x1="68%"
-            y1="8%"
-            x2="68%"
-            y2="92%"
-            stroke="url(#hero-line)"
-            strokeWidth="1"
-          />
-          <line
-            x1="74%"
-            y1="12%"
-            x2="74%"
-            y2="88%"
-            stroke="url(#hero-line)"
-            strokeWidth="1"
-          />
-          <line
-            x1="79.5%"
-            y1="6%"
-            x2="79.5%"
-            y2="94%"
-            stroke="url(#hero-line)"
-            strokeWidth="1.25"
-          />
-          <line
-            x1="86%"
-            y1="16%"
-            x2="86%"
-            y2="84%"
-            stroke="url(#hero-line)"
-            strokeWidth="1"
-          />
-          <line
-            x1="91%"
-            y1="22%"
-            x2="91%"
-            y2="78%"
-            stroke="url(#hero-line)"
-            strokeWidth="1"
-          />
-        </g>
+        <line x1="12%" y1="0" x2="12%" y2="100%" stroke="url(#hero-vline)" strokeWidth="1" />
+        <line x1="88%" y1="0" x2="88%" y2="100%" stroke="url(#hero-vline)" strokeWidth="1" />
+        <line
+          x1="0"
+          y1="18%"
+          x2="100%"
+          y2="18%"
+          stroke="rgba(255,255,255,0.14)"
+          strokeWidth="1"
+        />
+        <line
+          x1="12%"
+          y1="18%"
+          x2="14.5%"
+          y2="18%"
+          stroke="rgba(255,255,255,0.5)"
+          strokeWidth="1"
+        />
+        <line
+          x1="85.5%"
+          y1="18%"
+          x2="88%"
+          y2="18%"
+          stroke="rgba(255,255,255,0.4)"
+          strokeWidth="1"
+        />
       </svg>
 
-      <Container className="relative z-[2] flex min-h-[72svh] flex-col justify-center py-16 sm:min-h-[82svh] sm:py-24 md:min-h-[88vh] md:py-28 lg:py-32">
-        <div className="home-hero__content w-full max-w-[38rem] lg:max-w-[42rem]">
-          <div className="animate-fade-up mb-6 h-px w-12 bg-gradient-to-r from-metal-1 to-transparent sm:mb-8 sm:w-14 md:mb-10" />
+      <Container className="home-hero__content relative z-[2] flex min-h-[100svh] flex-col justify-end pb-28 pt-28 sm:justify-center sm:pb-24 sm:pt-24 lg:pb-28">
+        <div className="w-full max-w-[40rem] lg:max-w-[46rem]">
+          <div className="animate-fade-up mb-7 flex items-center gap-4 sm:mb-9">
+            <span className="h-px w-10 bg-metal-1/70 sm:w-14" aria-hidden />
+            <p className="text-[0.65rem] font-semibold tracking-[0.28em] text-metal-1 uppercase sm:text-[0.7rem] sm:tracking-[0.32em]">
+              <span className="text-white/90">01 · Mimari</span>
+              <span className="mx-2 text-white/25" aria-hidden>
+                ·
+              </span>
+              Alüminyum ve PVC sistem çözümleri
+            </p>
+          </div>
 
-          <p className="animate-fade-up animate-delay-1 text-[0.65rem] font-semibold tracking-[0.22em] text-metal-1/90 uppercase sm:text-[0.7rem] sm:tracking-[0.28em] md:text-xs md:tracking-[0.32em]">
-            Alüminyum ve PVC sistem çözümleri
-          </p>
-
-          <h1 className="animate-fade-up animate-delay-2 font-display mt-4 text-[clamp(2.35rem,9.5vw,5.75rem)] leading-[1.02] tracking-[-0.03em] text-white sm:mt-5 sm:leading-[0.98] md:mt-6">
-            <span className="block break-words">{siteConfig.name}</span>
+          <h1 className="animate-fade-up animate-delay-1 font-display text-[clamp(2.75rem,10vw,6.5rem)] leading-[0.92] tracking-[-0.04em] text-white">
+            <span className="block">{siteConfig.name}</span>
           </h1>
 
-          <p className="animate-fade-up animate-delay-3 mt-5 max-w-md text-[0.9375rem] leading-[1.7] text-metal-1 sm:mt-7 sm:text-[0.95rem] sm:leading-[1.75] md:mt-8 md:max-w-lg md:text-lg md:leading-[1.8]">
+          <p className="home-hero__lede animate-fade-up animate-delay-2 mt-6 max-w-md text-[0.95rem] leading-[1.75] text-white/92 sm:mt-8 sm:max-w-lg sm:text-lg sm:leading-[1.8]">
             Alüminyum ve PVC pencere, kapı, cephe ve bahçe sistemlerinde kaliteli
             malzeme ve özenli işçilikle profesyonel çözümler sunuyoruz.
           </p>
 
-          <div className="animate-fade-up animate-delay-4 mt-8 flex w-full flex-col gap-3 sm:mt-10 sm:max-w-md sm:flex-row sm:items-stretch md:mt-12 md:max-w-none md:items-center md:gap-4">
-            <Link
-              href="/urunler"
-              className="btn-motion inline-flex min-h-12 w-full touch-manipulation items-center justify-center bg-[#d7dee6] px-5 text-[0.75rem] font-semibold tracking-[0.14em] text-ink uppercase hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto sm:px-7 sm:text-[0.78rem] sm:tracking-[0.16em]"
-            >
-              Ürünleri inceleyin
-            </Link>
+          <div className="animate-fade-up animate-delay-3 mt-9 flex w-full flex-col gap-3 sm:mt-12 sm:max-w-md sm:flex-row sm:items-center md:max-w-none">
             <a
               href={getWhatsAppUrl(
                 "Merhaba, Öz Alüminyum’dan teklif almak istiyorum.",
@@ -113,13 +104,54 @@ export function HomeHero() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp ile teklif alın"
-              className="btn-motion inline-flex min-h-12 w-full touch-manipulation items-center justify-center border border-white/45 bg-transparent px-5 text-[0.75rem] font-semibold tracking-[0.14em] text-white uppercase hover:border-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto sm:px-7 sm:text-[0.78rem] sm:tracking-[0.16em]"
+              className="btn-motion inline-flex min-h-12 w-full touch-manipulation items-center justify-center bg-[#e8e6e1] px-6 text-[0.72rem] font-semibold tracking-[0.18em] text-ink uppercase hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto sm:px-8 sm:text-[0.75rem]"
             >
               Teklif alın
             </a>
+            <Link
+              href="/projeler"
+              className="btn-motion inline-flex min-h-12 w-full touch-manipulation items-center justify-center border border-white/35 bg-transparent px-6 text-[0.72rem] font-semibold tracking-[0.18em] text-white uppercase hover:border-white hover:bg-white/8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto sm:px-8 sm:text-[0.75rem]"
+            >
+              Projeleri incele
+            </Link>
           </div>
         </div>
       </Container>
+
+      {/* Journey rail — chapter opener into HomeXray */}
+      <aside
+        className="pointer-events-none absolute top-1/2 right-[max(1.25rem,calc((100vw-80rem)/2+1.25rem))] z-[2] hidden -translate-y-1/2 lg:block"
+        aria-hidden
+      >
+        <div className="flex flex-col items-end gap-5">
+          <div className="flex flex-col items-end gap-3">
+            {journeyLabels.map((item) => (
+              <p
+                key={item.label}
+                className={`text-[0.58rem] tracking-[0.28em] uppercase ${
+                  item.active ? "text-white" : "text-white/32"
+                }`}
+              >
+                {item.label}
+              </p>
+            ))}
+          </div>
+          <span className="relative h-20 w-px bg-white/15">
+            <span className="absolute top-0 left-0 h-[28%] w-px bg-white" />
+          </span>
+          <p className="font-display text-[0.65rem] tracking-[0.2em] text-white/50">
+            01 / 03
+          </p>
+        </div>
+      </aside>
+
+      <div className="home-hero__scroll" aria-hidden>
+        <span className="home-hero__scroll-line" />
+        <span>Keşfetmeye devam edin</span>
+      </div>
+
+      {/* Soft bridge into HomeXray ink stage */}
+      <div className="home-hero__bridge" aria-hidden />
     </section>
   );
 }

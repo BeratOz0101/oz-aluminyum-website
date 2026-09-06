@@ -24,10 +24,25 @@ export const siteConfig = {
     "Alüminyum ve PVC doğrama sistemleri, cephe sistemleri, yaz/kış bahçe sistemleri ve çeşitli alüminyum uygulamaları",
 } as const;
 
-/** Canonical site origin. Set NEXT_PUBLIC_SITE_URL in production (no trailing slash). */
+/** Canonical production origin (no trailing slash). */
+export const productionSiteUrl = "https://www.ozaluminyumkocaeli.com.tr";
+
+/**
+ * Canonical site origin.
+ * Prefers NEXT_PUBLIC_SITE_URL when set to a non-localhost URL.
+ * Production builds never fall back to localhost.
+ */
 export function getSiteUrl() {
-  const fromEnv = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (fromEnv) return fromEnv.replace(/\/$/, "");
+  const fromEnv = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "");
+  const isLocalhost =
+    !!fromEnv && /^(https?:\/\/)?(localhost|127\.0\.0\.1)(:\d+)?$/i.test(fromEnv);
+
+  if (process.env.NODE_ENV === "production") {
+    if (fromEnv && !isLocalhost) return fromEnv;
+    return productionSiteUrl;
+  }
+
+  if (fromEnv) return fromEnv;
   return "http://localhost:3000";
 }
 
@@ -331,7 +346,8 @@ export const contactInfo = {
     e164: "905374545810",
   },
   email: "ozaluminyum_61@hotmail.com",
-  address: "Sırrıpaşa Mah. Öğretmenler Cad. No: 28/A Derince / KOCAELİ",
+  address:
+    "Sırrıpaşa Mah. Öğretmenler Cad. Hıcret Camıı No: 22 D: A 41900 Derince / Kocaeli",
   city: "Kocaeli",
   district: "Derince",
   workingHours: {
