@@ -12,7 +12,11 @@ import {
   EXPERIENCE_COPY,
   EXPERIENCE_LOAD_GATE,
 } from "@/lib/experience/config";
-import { detectWebGlSupport } from "@/lib/experience/webgl";
+import {
+  getExperienceCapabilityServerSnapshot,
+  getExperienceCapabilitySnapshot,
+  subscribeExperienceCapability,
+} from "@/lib/experience/webgl";
 import { heroBackground } from "@/lib/media";
 
 type ExperienceRuntimeProps = {
@@ -27,20 +31,6 @@ function subscribeReducedMotion(onChange: () => void) {
 
 function getReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
-function subscribeMedia(onChange: () => void) {
-  const queries = [
-    window.matchMedia("(pointer: coarse)"),
-    window.matchMedia("(max-width: 900px)"),
-    window.matchMedia("(prefers-reduced-motion: reduce)"),
-  ];
-  queries.forEach((q) => q.addEventListener("change", onChange));
-  return () => queries.forEach((q) => q.removeEventListener("change", onChange));
-}
-
-function getWebGlSnapshot() {
-  return detectWebGlSupport({ allowMobile3d: false });
 }
 
 function ExperiencePoster({ showLoadingHint }: { showLoadingHint?: boolean }) {
@@ -85,14 +75,14 @@ export function HomeExperience() {
     () => false,
   );
 
-  const webglSupport = useSyncExternalStore(
-    subscribeMedia,
-    getWebGlSnapshot,
-    () => ({ supported: false as const, reason: "no-webgl" as const }),
+  const capability = useSyncExternalStore(
+    subscribeExperienceCapability,
+    getExperienceCapabilitySnapshot,
+    getExperienceCapabilityServerSnapshot,
   );
 
-  const webglOk = webglSupport.supported;
-  const supportReason = webglSupport.reason;
+  const webglOk = capability === "supported";
+  const supportReason = capability === "supported" ? undefined : capability;
 
   const [gateOpen, setGateOpen] = useState(false);
   const [Runtime, setRuntime] = useState<ComponentType<ExperienceRuntimeProps> | null>(
