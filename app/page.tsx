@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import { HomeExperience } from "@/components/experience/HomeExperience";
 import { HomeCta } from "@/components/home/HomeCta";
-import { HomeHero } from "@/components/home/HomeHero";
 import { HomeMaterial } from "@/components/home/HomeMaterial";
 import { HomeProducts } from "@/components/home/HomeProducts";
 import { HomeProjects } from "@/components/home/HomeProjects";
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <HomeHero />
+      <HomeExperience />
       <HomeXray />
       <HomeMaterial />
       <HomeProducts />
