@@ -6,7 +6,7 @@ export function HomeWhyUs() {
   return (
     <section className="relative overflow-hidden border-t border-border bg-background">
       <div className="arch-grid pointer-events-none absolute inset-0 opacity-50" aria-hidden />
-      <Container className="relative py-16 sm:py-24 lg:py-28">
+      <Container className="relative py-14 sm:py-16 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-5">
             <p className="text-[0.65rem] font-semibold tracking-[0.28em] text-accent uppercase">
@@ -36,21 +36,18 @@ export function HomeWhyUs() {
           </Reveal>
 
           <Reveal className="lg:col-span-7" delayMs={80}>
-            <ol className="border-y border-border">
+            <ul className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
               {coreValues.map((value, index) => (
-                <li
-                  key={value}
-                  className="group flex items-baseline gap-5 border-b border-border py-5 last:border-b-0 sm:gap-8 sm:py-6"
-                >
-                  <span className="font-display w-10 shrink-0 text-[0.7rem] font-semibold tracking-[0.24em] text-metal-3 uppercase">
+                <li key={value} className="bg-background px-4 py-4 sm:px-5 sm:py-5">
+                  <span className="font-display text-[0.65rem] font-semibold tracking-[0.2em] text-metal-3 uppercase">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <span className="font-display text-xl tracking-tight text-ink transition-colors group-hover:text-accent-strong sm:text-2xl lg:text-3xl">
+                  <p className="font-display mt-2 text-lg tracking-tight text-ink sm:text-xl">
                     {value}
-                  </span>
+                  </p>
                 </li>
               ))}
-            </ol>
+            </ul>
           </Reveal>
         </div>
       </Container>

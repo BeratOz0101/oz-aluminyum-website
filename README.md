@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Öz Alüminyum
 
-## Getting Started
+Kocaeli Derince’de 1999’dan beri alüminyum ve PVC doğrama üreten Öz Alüminyum’un kurumsal sitesi. Canlı adres: [www.ozaluminyumkocaeli.com.tr](https://www.ozaluminyumkocaeli.com.tr).
 
-First, run the development server:
+## Yığın
+
+- Next.js 16 (App Router)
+- React 19
+- Tailwind CSS 4
+- TypeScript
+
+## Geliştirme
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Site `http://localhost:3000` adresinde açılır.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Sayfalar
 
-## Learn More
+| Yol | İçerik |
+| --- | --- |
+| `/` | Ana sayfa |
+| `/hakkimizda` | Firma hikâyesi ve kullanılan markalar |
+| `/urunler` | Alüminyum ve PVC ürün grupları |
+| `/projeler` | Uygulama görselleri |
+| `/iletisim` | Telefon, WhatsApp, adres ve harita |
 
-To learn more about Next.js, take a look at the following resources:
+## İçerik nerede durur
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+İş bilgileri `lib/site.ts` içindedir: unvan, kuruluş yılı, adres, telefon, WhatsApp, çalışma saatleri, ürünler, projeler ve markalar. Yeni bir bilgi eklemeden önce kaynağının doğrulanmış olması gerekir. Adres, telefon veya proje uydurulmaz.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Görsel yolları `lib/media.ts` içindedir. Fotoğraflar `public/images` altındadır. Aynı dosyanın kopyası tutulmaz; sayfa kahramanları ve bazı ürün görselleri ilgili proje dosyasına işaret eder.
 
-## Deploy on Vercel
+Marka dosyaları:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `public/images/brand/oz-aluminyum-lockup-header.png` — açık zemin (üst menü)
+- `public/images/brand/oz-aluminyum-lockup.png` — koyu zemin (alt bilgi)
+- `public/images/brand/oz-aluminyum-emblem.png` — amblem
+- `public/images/brand/og.jpg` — bağlantı önizlemesi
+- `app/favicon.ico`, `app/icon.png`, `app/apple-icon.png` — sekme ve uygulama ikonları
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Yayın
+
+Site Vercel üzerinden `https://www.ozaluminyumkocaeli.com.tr` adresine çıkar. `NEXT_PUBLIC_SITE_URL` tanımlı değilse üretim derlemesi bu adresi kanonik kök kabul eder (`lib/site.ts`).
+
+`scripts/import-company-photos.mjs` tek seferlik bir içe aktarma betiğidir. Kaynak klasör (`tmp-photo-index`) repoda yoktur; betik bu klasör yokken çalışmaz. İşlenmiş görseller zaten `public/images` altındadır.

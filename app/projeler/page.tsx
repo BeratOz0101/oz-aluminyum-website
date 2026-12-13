@@ -4,20 +4,15 @@ import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
-import { getWhatsAppUrl, projects, siteConfig } from "@/lib/site";
+import { buildMetadata } from "@/lib/seo";
+import { getWhatsAppUrl, projects } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Projeler",
-  description: `${siteConfig.name} referans proje ve uygulama portföyü. Seçili uygulama görselleri bu sayfada yer alır.`,
-  alternates: {
-    canonical: "/projeler",
-  },
-  openGraph: {
-    title: `Projeler | ${siteConfig.name}`,
-    description: `${siteConfig.name} uygulama referansları bu sayfada yer alır.`,
-    url: "/projeler",
-  },
-};
+  description:
+    "Öz Alüminyum uygulama görselleri: alüminyum cephe, doğrama, cam çatı ve kompozit kaplama örnekleri.",
+  path: "/projeler",
+});
 
 export default function ProjectsPage() {
   const hasProjects = projects.length > 0;
@@ -28,7 +23,7 @@ export default function ProjectsPage() {
       <PageHero
         eyebrow="Referanslar"
         title="Projeler"
-        description="Uygulama referanslarımızdan seçili örnekler."
+        description="Öz Alüminyum uygulamalarından seçili örnekler."
         heroImage="projeler"
         indexLabel="04 / 05"
       />

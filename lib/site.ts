@@ -2,13 +2,20 @@ export const siteConfig = {
   name: "Öz Alüminyum",
   tagline: "Alüminyum ve PVC doğrama sistemleri",
   description:
-    "Öz Alüminyum — 1999'dan beri Kocaeli Derince'de alüminyum ve PVC pencere, kapı, cephe ve yaz/kış bahçe sistemleri sunan firma. Marmara Bölgesi'nde kurumsal ve bireysel projelere hizmet verir.",
+    "Öz Alüminyum, 1999’dan beri Kocaeli Derince’de alüminyum doğrama, PVC pencere ve kapı, cephe ve yaz/kış bahçe sistemleri sunar. Kömmerling bayisi.",
   keywords: [
     "Öz Alüminyum",
+    "Öz Alüminyum Kocaeli",
+    "Öz Alüminyum Derince",
+    "alüminyum doğrama",
     "alüminyum pencere",
     "alüminyum kapı",
+    "alüminyum cephe",
+    "PVC doğrama",
     "PVC pencere",
     "PVC kapı",
+    "Kömmerling",
+    "Çuhadaroğlu",
     "cephe sistemleri",
     "kış bahçesi",
     "yaz bahçesi",
@@ -85,14 +92,41 @@ export type BrandSystem = {
 
 export const companyAbout = {
   whoWeAre:
-    "Öz Alüminyum, alüminyum profil ve sistem çözümleri alanında faaliyet gösteren, mimari ve endüstriyel uygulamalara yönelik hizmetler sunan bir firmadır. Pencere, kapı, cephe ve farklı alüminyum uygulamalarında estetik, dayanıklı ve işlevsel çözümler geliştirmektedir. Her projeyi kendi ihtiyaçları doğrultusunda değerlendirerek kaliteli işçilik ve güvenilir hizmet anlayışını ön planda tutmaktadır. Öz Alüminyum, modern yapıların ihtiyaçlarına uygun çözümler sunmayı hedeflemektedir.",
+    "Biz Öz Alüminyum’uz. 1999’dan beri Kocaeli Derince’de alüminyum ve PVC doğrama işinin içindeyiz. Pencere, kapı, cephe ve farklı alüminyum uygulamalarında estetik, dayanıklı ve kullanışlı çözümler üretiyoruz. Her işi kendi ölçüsü ve ihtiyacıyla ele alırız; kaliteli işçiliği ve güvenilir hizmeti öne koyarız.",
   founding:
-    "1999 yılında iki kardeş tarafından, dönemin alüminyum ve PVC mimari ihtiyaçlarına karşılık vermek amacıyla kurulmuştur.",
+    "1999 yılında iki kardeş olarak, o dönemin alüminyum ve PVC mimari ihtiyaçlarına cevap vermek için bu işe başladık.",
   today:
-    "Alüminyum ve PVC doğrama, kış/yaz bahçe sistemleri, cephe sistemleri, sineklik, duşakabin, kompozit kaplama ve çeşitli alüminyum uygulamaları gerçekleştirmektedir.",
+    "Bugün alüminyum ve PVC doğrama, kış ve yaz bahçesi sistemleri, cephe sistemleri, sineklik, duşakabin, kompozit kaplama ve çeşitli alüminyum uygulamalarını aynı özenle sürdürüyoruz.",
   philosophy:
-    "Öz Alüminyum, her projeyi müşterinin ihtiyaçları ve kullanım alanının özellikleri doğrultusunda değerlendirmektedir. Kaliteli malzeme, özenli işçilik ve doğru uygulamayı bir arada sunmaya önem vermektedir. Proje sürecinde müşteriyle iletişimi ve ihtiyaçların doğru anlaşılmasını ön planda tutmaktadır. Planlama, uygulama ve teslim aşamalarında düzenli ve titiz bir çalışma anlayışı benimsemektedir. Amacı, estetik, dayanıklı ve uzun ömürlü alüminyum çözümleri sunarak müşteri memnuniyetini sağlamaktır.",
+    "Her projeye önce sizin ihtiyacınızı ve mekânın nasıl kullanılacağını anlayarak başlıyoruz. Kaliteli malzeme, özenli işçilik ve doğru uygulamayı bir arada tutmaya dikkat ediyoruz. Keşiften montaja kadar iletişimde kalırız; planlı ve titiz çalışırız. Amacımız, estetik, dayanıklı ve uzun ömürlü sistemlerle içinizin rahat etmesi.",
 } as const;
+
+/** Calendar years since the founding year. Founding month is not recorded. */
+export function yearsSinceFounding(date = new Date()) {
+  return date.getFullYear() - siteConfig.foundedYear;
+}
+
+export const defaultTitle =
+  "Öz Alüminyum | Alüminyum ve PVC Doğrama, Kocaeli";
+
+export const workSteps = [
+  {
+    title: "Keşif ve ölçü",
+    description: "Yerinizi görür, ihtiyacı dinler ve ölçüleri yerinde alırız.",
+  },
+  {
+    title: "Projelendirme",
+    description: "Sistemi, kullanım alanına ve ölçüye göre netleştiririz.",
+  },
+  {
+    title: "Üretim",
+    description: "Alüminyum ve PVC doğramayı seçilen sistemle hazırlarız.",
+  },
+  {
+    title: "Montaj",
+    description: "Uygulamayı sahada özenli işçilikle tamamlarız.",
+  },
+] as const;
 
 export const coreValues = [
   "Kalite",
@@ -114,7 +148,7 @@ export const productCategories: ProductCategory[] = [
     title: "Alüminyum Pencere Sistemleri",
     description: "Farklı yapı ihtiyaçlarına yönelik alüminyum pencere çözümleri.",
     usage: "Konut, iş yeri, ticari ve diğer yapılar",
-    image: "/images/products/aluminyum-pencere.jpg",
+    image: "/images/projects/ozel-pencere-01.jpg",
   },
   {
     slug: "aluminyum-kapi-sistemleri",
@@ -129,7 +163,7 @@ export const productCategories: ProductCategory[] = [
     description:
       "Yapıların dış görünüm ve kullanım ihtiyaçlarına yönelik alüminyum cephe çözümleri.",
     usage: "Ticari yapılar, iş merkezleri, modern yapılar",
-    image: "/images/products/aluminyum-cephe.jpg",
+    image: "/images/projects/ticari-cephe-01.jpg",
   },
   {
     slug: "pvc-pencere-ve-kapi-sistemleri",
@@ -152,7 +186,7 @@ export const productCategories: ProductCategory[] = [
     description:
       "Mekânların dört mevsim kullanılmasına yönelik alüminyum ve cam bahçe sistemleri.",
     usage: "Balkon, teras, bahçe, kafe ve restoranlar",
-    image: "/images/products/yaz-kis-bahce.jpg",
+    image: "/images/projects/villa-kompozit-02.jpg",
   },
   {
     slug: "sineklik-sistemleri",
@@ -176,7 +210,7 @@ export const productCategories: ProductCategory[] = [
     description:
       "Yapıların dış cephelerinde kullanılan kompozit kaplama uygulamaları.",
     usage: "Ticari yapılar, iş merkezleri ve cepheler",
-    image: "/images/products/kompozit-kaplama.jpg",
+    image: "/images/projects/villa-kompozit-01.jpg",
   },
   {
     slug: "proje-ve-uygulama-hizmetleri",
@@ -184,7 +218,7 @@ export const productCategories: ProductCategory[] = [
     description:
       "İhtiyaca göre ölçülendirme, çözümleme ve uygulama süreçleri.",
     usage: "Yeni yapılar, yenileme ve tadilat projeleri",
-    image: "/images/products/proje-uygulama.jpg",
+    image: "/images/projects/ticari-cephe-02.jpg",
   },
 ];
 
@@ -295,7 +329,7 @@ export const brandSystems: BrandSystem[] = [
     purpose: "Alüminyum profil ve alüminyum sistemler",
   },
   {
-    name: "Cuhadaroğlu",
+    name: "Çuhadaroğlu",
     purpose: "Alüminyum profil ve cephe sistemleri",
   },
   {
@@ -348,12 +382,22 @@ export const contactInfo = {
   email: "ozaluminyum_61@hotmail.com",
   address:
     "Sırrıpaşa Mah. Öğretmenler Cad. Hicret Cami altı No: 22 D: A 41900 Derince / Kocaeli",
+  /** Structured form of `address`. No extra location facts. */
+  streetAddress:
+    "Sırrıpaşa Mah. Öğretmenler Cad. Hicret Cami altı No: 22 D: A",
+  postalCode: "41900",
   city: "Kocaeli",
   district: "Derince",
+  /** Same query already used by the contact page map embed. */
+  mapsQuery: "Öz Alüminyum, Sırrıpaşa, Derince, Kocaeli",
   workingHours: {
     weekdays: "Hafta içi: 08:00 – 18:00",
     saturday: "Cumartesi: 09:00 – 17:30",
     sunday: "Pazar: Kapalı",
+    weekdayOpens: "08:00",
+    weekdayCloses: "18:00",
+    saturdayOpens: "09:00",
+    saturdayCloses: "17:30",
   },
 } as const;
 

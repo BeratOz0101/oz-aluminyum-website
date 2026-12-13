@@ -18,11 +18,11 @@ export function Footer() {
         <div className="grid gap-10 sm:grid-cols-2 sm:gap-10 md:grid-cols-12 md:gap-8">
           <div className="sm:col-span-2 md:col-span-5 lg:col-span-6">
             <Image
-              src={brand.lockupHeader.src}
+              src={brand.lockup.src}
               alt={siteConfig.name}
-              width={brand.lockupHeader.width}
-              height={brand.lockupHeader.height}
-              className="h-9 w-auto sm:h-10 lg:h-11"
+              width={brand.lockup.width}
+              height={brand.lockup.height}
+              className="h-12 w-auto sm:h-14 lg:h-16"
               sizes="300px"
             />
             <p className="mt-5 max-w-sm text-sm leading-[1.75] text-metal-1">
@@ -105,6 +105,10 @@ export function Footer() {
             {contactInfo.district} / {contactInfo.city}
           </p>
         </div>
+        <div
+          className="h-[calc(4.25rem+env(safe-area-inset-bottom))] lg:hidden"
+          aria-hidden
+        />
       </Container>
     </footer>
   );
