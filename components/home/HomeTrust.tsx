@@ -1,11 +1,6 @@
 import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
-import {
-  brandSystems,
-  siteConfig,
-  workSteps,
-  yearsSinceFounding,
-} from "@/lib/site";
+import { siteConfig, workSteps, yearsSinceFounding } from "@/lib/site";
 
 export function HomeTrust() {
   const years = yearsSinceFounding();
@@ -30,7 +25,7 @@ export function HomeTrust() {
               <div className="arch-rule mt-6 w-20" aria-hidden />
               <p className="mt-5 max-w-md text-sm leading-[1.8] text-muted sm:text-base">
                 Kocaeli Derince’de alüminyum ve PVC doğrama ile cephe üretiyoruz.
-                Ölçüyü yerinde alır, imalatı ve montajı kendimiz yaparız.
+                Ölçü, imalat ve montaj tek ekibin işi.
               </p>
             </div>
 
@@ -66,22 +61,6 @@ export function HomeTrust() {
               </li>
             ))}
           </ol>
-        </Reveal>
-
-        <Reveal className="mt-12 sm:mt-14">
-          <h3 className="text-[0.65rem] font-semibold tracking-[0.28em] text-accent uppercase">
-            Kullandığımız markalar
-          </h3>
-          <ul className="mt-5 flex flex-wrap gap-2">
-            {brandSystems.map((item) => (
-              <li
-                key={item.name}
-                className="inline-flex items-center gap-2 border border-border bg-surface px-3 py-2 text-sm text-ink"
-              >
-                <span className="font-medium">{item.name}</span>
-              </li>
-            ))}
-          </ul>
         </Reveal>
       </Container>
     </section>

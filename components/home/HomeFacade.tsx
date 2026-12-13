@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import {
   useEffect,
@@ -11,8 +10,8 @@ import {
   type KeyboardEvent,
 } from "react";
 import { Container } from "@/components/ui/Container";
+import { FacadeDrawing } from "@/components/home/FacadeDrawing";
 import { facadeZones, type FacadeZone } from "@/lib/facade";
-import { interactiveFacade } from "@/lib/media";
 import { getWhatsAppUrl } from "@/lib/site";
 
 function subscribeReducedMotion(onChange: () => void) {
@@ -86,60 +85,25 @@ export function HomeFacade() {
     >
       <Container className="py-14 sm:py-16 lg:py-20">
         <div className="max-w-2xl">
-          <p className="text-[0.65rem] font-semibold tracking-[0.28em] text-metal-1 uppercase">
-            Dış cephe
-          </p>
           <h2
             id={`${baseId}-baslik`}
-            className="font-display mt-4 text-3xl tracking-tight text-white sm:text-4xl"
+            className="font-display text-3xl tracking-tight text-white sm:text-4xl"
           >
-            İnteraktif dış cephe
+            Cephe sistemleri
           </h2>
           <p className="mt-4 max-w-xl text-sm leading-[1.75] text-metal-1 sm:text-base">
-            Giydirme cephe, kompozit, pencere, sürme, korkuluk ve vitrin.
-            Noktaya veya listedeki ada basınca o sistem açılır.
+            Giydirme cephe, doğrama, sürme, korkuluk ve vitrin. Ölçü, imalat ve
+            montaj aynı ekipte.
           </p>
         </div>
 
         <div className="mt-8 grid min-w-0 items-start gap-4 lg:mt-10 lg:grid-cols-12 lg:gap-8">
-          <div className="relative min-w-0 border border-white/10 bg-black/40 shadow-[0_24px_60px_rgba(0,0,0,0.35)] lg:col-span-8">
-            <Image
-              src={interactiveFacade.src}
-              alt={interactiveFacade.alt}
-              width={interactiveFacade.width}
-              height={interactiveFacade.height}
-              className="pointer-events-none h-auto w-full"
-              sizes="(max-width: 1024px) 100vw, 66vw"
+          <div className="min-w-0 border border-white/10 bg-[#171b20] px-2 py-4 shadow-[0_24px_60px_rgba(0,0,0,0.35)] sm:px-4 lg:col-span-8">
+            <FacadeDrawing
+              activeId={active.id}
+              reduced={reduced}
+              onSelect={setActiveId}
             />
-            {facadeZones.map((zone) => {
-              const selected = zone.id === active.id;
-              return (
-                <div
-                  key={`${zone.id}-area`}
-                  aria-hidden
-                  className={`pointer-events-none absolute border border-white/90 bg-white/15 ${
-                    reduced ? "" : "transition-opacity duration-200"
-                  } ${selected ? "opacity-100" : "opacity-0"}`}
-                  style={{
-                    left: `${zone.area.x}%`,
-                    top: `${zone.area.y}%`,
-                    width: `${zone.area.w}%`,
-                    height: `${zone.area.h}%`,
-                  }}
-                />
-              );
-            })}
-            {facadeZones.map((zone, index) => (
-              <FacadePin
-                key={zone.id}
-                zone={zone}
-                index={index}
-                selected={zone.id === active.id}
-                reduced={reduced}
-                detailId={detailId}
-                onSelect={() => setActiveId(zone.id)}
-              />
-            ))}
           </div>
 
           <div className="flex min-w-0 flex-col gap-4 lg:col-span-4">
@@ -186,52 +150,6 @@ export function HomeFacade() {
         </div>
       </Container>
     </section>
-  );
-}
-
-function FacadePin({
-  zone,
-  index,
-  selected,
-  reduced,
-  detailId,
-  onSelect,
-}: {
-  zone: FacadeZone;
-  index: number;
-  selected: boolean;
-  reduced: boolean;
-  detailId: string;
-  onSelect: () => void;
-}) {
-  const labelLeft = zone.pin.x > 72;
-  return (
-    <button
-      type="button"
-      aria-pressed={selected}
-      aria-controls={detailId}
-      aria-label={zone.title}
-      onClick={onSelect}
-      className="absolute z-10 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-      style={{ left: `${zone.pin.x}%`, top: `${zone.pin.y}%` }}
-    >
-      <span
-        className={`relative flex size-3.5 items-center justify-center border-2 border-white bg-ink shadow-[0_6px_16px_rgba(0,0,0,0.45)] ${
-          selected ? "scale-125 bg-white" : ""
-        } ${reduced ? "" : "transition-transform duration-200"}`}
-      >
-        <span className="sr-only">{String(index + 1).padStart(2, "0")}</span>
-      </span>
-      <span
-        className={`pointer-events-none absolute top-1/2 hidden -translate-y-1/2 whitespace-nowrap border border-white/20 bg-ink/90 px-2 py-1 text-[0.68rem] font-medium text-white sm:block ${
-          labelLeft ? "right-full mr-3" : "left-full ml-3"
-        } ${selected ? "opacity-100" : "opacity-0"} ${
-          reduced ? "" : "transition-opacity duration-200"
-        }`}
-      >
-        {zone.title}
-      </span>
-    </button>
   );
 }
 

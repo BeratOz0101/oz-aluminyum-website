@@ -112,19 +112,23 @@ export const defaultTitle =
 export const workSteps = [
   {
     title: "Keşif ve ölçü",
-    description: "Yerinde bakar, açıklıkları ölçeriz.",
+    description:
+      "Kendi ekibimiz yerinde inceler, açıklıkları ölçer.",
   },
   {
-    title: "Projelendirme",
-    description: "Profili ve camı ölçüye göre belirleriz.",
+    title: "Sistem ve teklif",
+    description:
+      "Profili ve camı seçer, teknik çizimle birlikte net teklif çıkarırız.",
   },
   {
-    title: "Üretim",
-    description: "Doğramayı ölçüye göre hazırlarız.",
+    title: "İmalat",
+    description:
+      "Doğramayı kendi imalatımızda, alınan ölçüye göre üretiriz.",
   },
   {
     title: "Montaj",
-    description: "Hazırlanan sistemi yerine takarız.",
+    description:
+      "Kendi ekibimiz yerine takar, contalar, ayarlar ve teslim eder.",
   },
 ] as const;
 
