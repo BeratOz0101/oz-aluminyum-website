@@ -136,7 +136,7 @@ export function HomeFacade() {
                 className="absolute inset-0"
                 style={{
                   transformOrigin: `${focus.x}% ${focus.y}%`,
-                  transform: zoomed && !reduced ? "scale(2.15)" : "scale(1)",
+                  transform: zoomed && !reduced ? "scale(1.65)" : "scale(1)",
                   transition: reduced ? "none" : "transform 900ms cubic-bezier(0.22, 1, 0.36, 1)",
                 }}
               >

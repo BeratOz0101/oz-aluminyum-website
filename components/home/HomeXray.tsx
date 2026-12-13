@@ -321,7 +321,7 @@ export function HomeXray() {
                 {active.caption}
               </p>
               <p className="text-[0.58rem] tracking-[0.22em] text-white/60 uppercase">
-                Architecture · System · Detail
+                Mimari · Sistem · Detay
               </p>
             </div>
           </div>

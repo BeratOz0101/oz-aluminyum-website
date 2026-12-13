@@ -37,20 +37,39 @@ export function HomeProducts() {
         <ul className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
           {productCategories.map((category, index) => {
             const number = String(index + 1).padStart(2, "0");
+            const fillsRow =
+              productCategories.length % 3 === 1 &&
+              index === productCategories.length - 1;
 
             return (
-              <li key={category.slug} className="min-w-0 bg-background">
+              <li
+                key={category.slug}
+                className={`min-w-0 bg-background ${fillsRow ? "lg:col-span-3" : ""}`}
+              >
                 <Reveal delayMs={(index % 3) * 40}>
-                  <Link href={`/urunler#${category.slug}`} className="group block">
-                    <div className="relative aspect-[16/10] overflow-hidden">
+                  <Link
+                    href={`/urunler#${category.slug}`}
+                    className={`group block ${fillsRow ? "lg:grid lg:grid-cols-12" : ""}`}
+                  >
+                    <div
+                      className={`relative aspect-[16/10] overflow-hidden ${
+                        fillsRow ? "lg:col-span-7 lg:aspect-auto lg:min-h-72" : ""
+                      }`}
+                    >
                       <ProductImage
                         src={category.image}
                         alt={`${category.title} görseli`}
                         className="media-zoom absolute inset-0 size-full"
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 58vw"
                       />
                     </div>
-                    <div className="px-4 py-5 sm:px-5 sm:py-6">
+                    <div
+                      className={`px-4 py-5 sm:px-5 sm:py-6 ${
+                        fillsRow
+                          ? "lg:col-span-5 lg:flex lg:flex-col lg:justify-center lg:px-10 lg:py-10"
+                          : ""
+                      }`}
+                    >
                       <p className="font-display text-[0.65rem] font-semibold tracking-[0.22em] text-metal-3 uppercase">
                         {number}
                       </p>
