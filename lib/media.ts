@@ -102,6 +102,14 @@ export const homeStripImages = [
   },
 ] as const;
 
+/** Homepage interactive facade render. Hotspot positions are percentages of this frame. */
+export const interactiveFacade = {
+  src: "/images/interactive-facade.jpg",
+  width: 1280,
+  height: 720,
+  alt: "Giydirme cephe, kompozit kaplama, alüminyum pencere, sürme cam, korkuluk ve zemin kat vitrini olan yapı görseli",
+} as const;
+
 /** Brand assets derived from the official lockup already in the repo. */
 export const brand = {
   emblem: {

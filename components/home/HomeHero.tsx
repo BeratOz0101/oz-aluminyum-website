@@ -93,9 +93,9 @@ export function HomeHero() {
           </h1>
 
           <p className="home-hero__lede animate-fade-up animate-delay-2 mt-5 max-w-md text-[0.95rem] leading-[1.7] text-white/92 sm:mt-7 sm:max-w-lg sm:text-lg sm:leading-[1.75]">
-            {siteConfig.foundedYear}’dan beri alüminyum ve PVC doğrama üretiyoruz.
-            Kömmerling bayisi olarak pencere, kapı, cephe ve kış bahçesi
-            sistemlerini ölçüye göre hazırlıyoruz.
+            {siteConfig.foundedYear}’dan beri Kocaeli Derince’de alüminyum doğrama
+            ve cephe üretiyoruz. Pencere, kapı, giydirme cephe ve kış bahçesini
+            ölçüye göre imal edip montajını yapıyoruz.
           </p>
 
           <p className="animate-fade-up animate-delay-2 mt-5 flex flex-wrap gap-x-3 gap-y-1 text-[0.68rem] font-semibold tracking-[0.14em] text-white/75 uppercase sm:mt-6">
@@ -103,7 +103,7 @@ export function HomeHero() {
             <span aria-hidden className="text-white/30">
               ·
             </span>
-            <span>Kömmerling bayisi</span>
+            <span>Cephe ve doğrama</span>
             <span aria-hidden className="text-white/30">
               ·
             </span>

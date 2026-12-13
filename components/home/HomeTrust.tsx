@@ -29,9 +29,8 @@ export function HomeTrust() {
               </h2>
               <div className="arch-rule mt-6 w-20" aria-hidden />
               <p className="mt-5 max-w-md text-sm leading-[1.8] text-muted sm:text-base">
-                Kocaeli Derince’de alüminyum ve PVC doğrama üretiyoruz. Ölçüyü
-                yerinde alır, sistemi netleştirir, üretim ve montajı biz
-                tamamlarız. Kömmerling bayisiyiz ve 1. sınıf malzeme kullanırız.
+                Kocaeli Derince’de alüminyum ve PVC doğrama ile cephe üretiyoruz.
+                Ölçüyü yerinde alır, imalatı ve montajı kendimiz yaparız.
               </p>
             </div>
 
@@ -80,11 +79,6 @@ export function HomeTrust() {
                 className="inline-flex items-center gap-2 border border-border bg-surface px-3 py-2 text-sm text-ink"
               >
                 <span className="font-medium">{item.name}</span>
-                {item.dealershipNote ? (
-                  <span className="text-[0.62rem] font-semibold tracking-[0.14em] text-accent uppercase">
-                    Bayi
-                  </span>
-                ) : null}
               </li>
             ))}
           </ul>

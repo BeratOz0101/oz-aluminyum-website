@@ -13,12 +13,11 @@ export function HomeWhyUs() {
               Neden Öz Alüminyum
             </p>
             <h2 className="font-display mt-4 text-3xl tracking-tight text-ink sm:text-4xl lg:text-5xl">
-              İş ortaklığı için nedenler
+              Nasıl çalışırız
             </h2>
             <div className="arch-rule mt-8 w-20" aria-hidden />
             <p className="mt-6 max-w-md text-sm leading-[1.8] text-muted sm:text-base">
-              Çalışma anlayışımızı ve iş birliği yaklaşımımızı özetleyen temel
-              başlıklar.
+              Ölçü, imalat ve montaj bizde kalır.
             </p>
 
             <ul className="mt-10 space-y-5">

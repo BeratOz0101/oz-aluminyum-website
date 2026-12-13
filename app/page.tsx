@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { HomeCta } from "@/components/home/HomeCta";
+import { HomeFacade } from "@/components/home/HomeFacade";
 import { HomeHero } from "@/components/home/HomeHero";
 import { HomeProducts } from "@/components/home/HomeProducts";
 import { HomeProjects } from "@/components/home/HomeProjects";
@@ -20,6 +21,7 @@ export default function HomePage() {
   return (
     <>
       <HomeHero />
+      <HomeFacade />
       <HomeTrust />
       <HomeXray />
       <HomeProducts />

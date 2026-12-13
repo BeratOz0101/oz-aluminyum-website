@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "Öz Alüminyum",
   tagline: "Alüminyum ve PVC doğrama sistemleri",
   description:
-    "Öz Alüminyum, 1999’dan beri Kocaeli Derince’de alüminyum doğrama, PVC pencere ve kapı, cephe ve yaz/kış bahçe sistemleri sunar. Kömmerling bayisi.",
+    "Öz Alüminyum, 1999’dan beri Kocaeli Derince’de alüminyum doğrama, PVC pencere ve kapı, cephe ve kış bahçesi üretir.",
   keywords: [
     "Öz Alüminyum",
     "Öz Alüminyum Kocaeli",
@@ -92,13 +92,13 @@ export type BrandSystem = {
 
 export const companyAbout = {
   whoWeAre:
-    "Biz Öz Alüminyum’uz. 1999’dan beri Kocaeli Derince’de alüminyum ve PVC doğrama işinin içindeyiz. Pencere, kapı, cephe ve farklı alüminyum uygulamalarında estetik, dayanıklı ve kullanışlı çözümler üretiyoruz. Her işi kendi ölçüsü ve ihtiyacıyla ele alırız; kaliteli işçiliği ve güvenilir hizmeti öne koyarız.",
+    "Öz Alüminyum’uz. 1999’dan beri Kocaeli Derince’de alüminyum ve PVC doğrama, cephe ve kış bahçesi üretiyoruz. Pencere, kapı ve cepheyi ölçüye göre imal edip yerine montajını yapıyoruz.",
   founding:
-    "1999 yılında iki kardeş olarak, o dönemin alüminyum ve PVC mimari ihtiyaçlarına cevap vermek için bu işe başladık.",
+    "1999’da iki kardeş olarak, alüminyum ve PVC doğrama ihtiyacına karşılık vermek için Kocaeli’de başladık.",
   today:
-    "Bugün alüminyum ve PVC doğrama, kış ve yaz bahçesi sistemleri, cephe sistemleri, sineklik, duşakabin, kompozit kaplama ve çeşitli alüminyum uygulamalarını aynı özenle sürdürüyoruz.",
+    "Alüminyum ve PVC doğrama, cephe, kış ve yaz bahçesi, sineklik, duşakabin ve kompozit kaplama işini sürdürüyoruz.",
   philosophy:
-    "Her projeye önce sizin ihtiyacınızı ve mekânın nasıl kullanılacağını anlayarak başlıyoruz. Kaliteli malzeme, özenli işçilik ve doğru uygulamayı bir arada tutmaya dikkat ediyoruz. Keşiften montaja kadar iletişimde kalırız; planlı ve titiz çalışırız. Amacımız, estetik, dayanıklı ve uzun ömürlü sistemlerle içinizin rahat etmesi.",
+    "İşe yerinde ölçüyle başlarız. Sistemi açıklığa göre belirler, imalatı ve montajı kendimiz yaparız.",
 } as const;
 
 /** Calendar years since the founding year. Founding month is not recorded. */
@@ -112,19 +112,19 @@ export const defaultTitle =
 export const workSteps = [
   {
     title: "Keşif ve ölçü",
-    description: "Yerinizi görür, ihtiyacı dinler ve ölçüleri yerinde alırız.",
+    description: "Yerinde bakar, açıklıkları ölçeriz.",
   },
   {
     title: "Projelendirme",
-    description: "Sistemi, kullanım alanına ve ölçüye göre netleştiririz.",
+    description: "Profili ve camı ölçüye göre belirleriz.",
   },
   {
     title: "Üretim",
-    description: "Alüminyum ve PVC doğramayı seçilen sistemle hazırlarız.",
+    description: "Doğramayı ölçüye göre hazırlarız.",
   },
   {
     title: "Montaj",
-    description: "Uygulamayı sahada özenli işçilikle tamamlarız.",
+    description: "Hazırlanan sistemi yerine takarız.",
   },
 ] as const;
 
@@ -135,7 +135,7 @@ export const coreValues = [
   "Zamanında teslim",
   "Müşteri memnuniyeti",
   "Teknik destek",
-  "Proje çözümü",
+  "Ölçüye göre imalat",
   "Ürün çeşitliliği",
   "Uzun ömürlü sistemler",
 ] as const;
@@ -146,14 +146,14 @@ export const productCategories: ProductCategory[] = [
   {
     slug: "aluminyum-pencere-sistemleri",
     title: "Alüminyum Pencere Sistemleri",
-    description: "Farklı yapı ihtiyaçlarına yönelik alüminyum pencere çözümleri.",
+    description: "Sabit, açılır ve vasistas kanatlı alüminyum pencere. Ölçüye göre üretilir.",
     usage: "Konut, iş yeri, ticari ve diğer yapılar",
     image: "/images/projects/ozel-pencere-01.jpg",
   },
   {
     slug: "aluminyum-kapi-sistemleri",
     title: "Alüminyum Kapı Sistemleri",
-    description: "Dayanıklı ve estetik alüminyum kapı uygulamaları.",
+    description: "Bina ve dükkân girişleri için alüminyum kapı.",
     usage: "Bina girişleri, iş yerleri, ticari yapılar",
     image: "/images/products/aluminyum-kapi.jpg",
   },
@@ -161,22 +161,21 @@ export const productCategories: ProductCategory[] = [
     slug: "aluminyum-cephe-sistemleri",
     title: "Alüminyum Cephe Sistemleri",
     description:
-      "Yapıların dış görünüm ve kullanım ihtiyaçlarına yönelik alüminyum cephe çözümleri.",
+      "Giydirme cephe ve alüminyum cephe kaplaması. Ticari yapı ve iş merkezlerinde uygulanır.",
     usage: "Ticari yapılar, iş merkezleri, modern yapılar",
     image: "/images/projects/ticari-cephe-01.jpg",
   },
   {
     slug: "pvc-pencere-ve-kapi-sistemleri",
     title: "PVC Pencere ve Kapı Sistemleri",
-    description: "Isı ve kullanım ihtiyaçlarına uygun PVC doğrama uygulamaları.",
+    description: "Konut ve iş yeri için PVC pencere ve kapı doğraması.",
     usage: "Konutlar, iş yerleri ve çeşitli yapılar",
     image: "/images/products/pvc-pencere-kapi.jpg",
   },
   {
     slug: "aluminyum-dograma-uygulamalari",
     title: "Alüminyum Doğrama Uygulamaları",
-    description:
-      "Projeye ve ölçülere göre hazırlanan alüminyum doğrama çözümleri.",
+    description: "Ölçüye göre hazırlanan alüminyum doğrama.",
     usage: "Konut, ticari ve endüstriyel yapılar",
     image: "/images/products/aluminyum-dograma.jpg",
   },
@@ -184,39 +183,35 @@ export const productCategories: ProductCategory[] = [
     slug: "yaz-kis-bahce-sistemleri",
     title: "Yaz / Kış Bahçe Sistemleri",
     description:
-      "Mekânların dört mevsim kullanılmasına yönelik alüminyum ve cam bahçe sistemleri.",
+      "Balkon, teras ve bahçeyi cam ve alüminyum profille kapatan sistem.",
     usage: "Balkon, teras, bahçe, kafe ve restoranlar",
     image: "/images/projects/villa-kompozit-02.jpg",
   },
   {
     slug: "sineklik-sistemleri",
     title: "Sineklik Sistemleri",
-    description:
-      "Yapıların pencere ve kapı açıklıkları için sineklik uygulamaları.",
+    description: "Pencere ve kapı açıklığına takılan sineklik.",
     usage: "Konut, iş yeri ve çeşitli yapılar",
     image: "/images/products/sineklik.jpg",
   },
   {
     slug: "dusakabin-sistemleri",
     title: "Duşakabin Sistemleri",
-    description:
-      "Banyo alanlarına yönelik cam ve alüminyum duşakabin uygulamaları.",
+    description: "Cam ve alüminyum profilden duşakabin.",
     usage: "Konut, otel ve çeşitli ticari yapılar",
     image: "/images/products/dusakabin.jpg",
   },
   {
     slug: "kompozit-kaplama",
     title: "Kompozit Kaplama",
-    description:
-      "Yapıların dış cephelerinde kullanılan kompozit kaplama uygulamaları.",
+    description: "Dış cepheye uygulanan alüminyum kompozit panel kaplama.",
     usage: "Ticari yapılar, iş merkezleri ve cepheler",
     image: "/images/projects/villa-kompozit-01.jpg",
   },
   {
     slug: "proje-ve-uygulama-hizmetleri",
     title: "Proje ve Uygulama Hizmetleri",
-    description:
-      "İhtiyaca göre ölçülendirme, çözümleme ve uygulama süreçleri.",
+    description: "Ölçü, imalat ve montajın birlikte yürüdüğü uygulama işi.",
     usage: "Yeni yapılar, yenileme ve tadilat projeleri",
     image: "/images/projects/ticari-cephe-02.jpg",
   },
@@ -321,8 +316,7 @@ export const brandSystems: BrandSystem[] = [
   {
     name: "Kömmerling",
     purpose: "Alman menşeli PVC pencere ve kapı sistemleri",
-    dealershipNote:
-      "Öz Alüminyum, Kömmerling bayisidir ve 1. sınıf malzeme kullanmaktadır.",
+    dealershipNote: "PVC pencere ve kapıda Kömmerling bayisiyiz.",
   },
   {
     name: "ASAŞ",
@@ -340,24 +334,23 @@ export const brandSystems: BrandSystem[] = [
 
 export const whyChooseUs = [
   {
-    title: "Kaliteli malzeme",
+    title: "Malzeme",
     description:
-      "Proje ihtiyacına uygun alüminyum ve PVC sistemlerde kaliteli malzeme seçimine önem veririz.",
+      "İşe uygun alüminyum ve PVC profili seçeriz.",
   },
   {
-    title: "Güvenilir hizmet",
+    title: "1999’dan beri",
     description:
-      "1999'dan beri Kocaeli merkezli çalışmamızla kurumsal ve bireysel müşterilere düzenli ve güvenilir hizmet sunarız.",
+      "Kocaeli Derince’de, aynı işte ve aynı adreste çalışıyoruz.",
   },
   {
-    title: "Profesyonel uygulama",
-    description:
-      "Ölçülendirme, planlama ve uygulamada özenli işçilik ile doğru çözümleri bir arada yürütürüz.",
+    title: "İmalat ve montaj",
+    description: "Ölçüyü, imalatı ve montajı kendimiz yaparız.",
   },
   {
-    title: "Proje odaklı çözüm",
+    title: "Ölçüye göre sistem",
     description:
-      "Her projeyi kullanım alanı ve müşteri ihtiyacına göre değerlendirerek uygun ürün ve uygulama öneririz.",
+      "Açıklığa ve kullanıma göre pencere, kapı veya cephe sistemini belirleriz.",
   },
 ] as const;
 

@@ -25,7 +25,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="Hakkımızda"
         title="Öz Alüminyum"
-        description={`${siteConfig.foundedYear}’dan beri Kocaeli Derince’de alüminyum ve PVC doğrama üretiyoruz. Kurumsal ve bireysel işlerde ${siteConfig.serviceRegion}’nde yanınızdayız.`}
+        description={`${siteConfig.foundedYear}’dan beri Kocaeli Derince’de alüminyum doğrama ve cephe üretiyoruz. İşler ${siteConfig.serviceRegion}’nde.`}
         heroImage="hakkimizda"
         indexLabel="02 / 05"
       />
@@ -102,7 +102,7 @@ export default function AboutPage() {
       <Section
         eyebrow="Yaklaşım"
         title="Nasıl çalışıyoruz?"
-        description="İhtiyacı doğru anlayıp ölçüden montaja kadar titiz ilerliyoruz."
+        description="Ölçü, imalat ve montaj aynı işin parçası."
       >
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-14 lg:items-center">
           <Reveal className="min-w-0 lg:col-span-6">
