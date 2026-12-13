@@ -1,30 +1,30 @@
-import { mkdir } from "node:fs/promises";
+import { access, mkdir } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
 const SRC = path.resolve("tmp-photo-index");
 const ROOT = path.resolve("public/images");
 
+try {
+  await access(SRC);
+} catch {
+  console.error(
+    "tmp-photo-index yok. Kaynak fotoğraflar repoda tutulmuyor; işlenmiş görseller public/images altındadır.",
+  );
+  process.exit(1);
+}
+
+// Duplicate outputs were removed. Page heroes and some product images
+// point at the canonical project files in lib/media.ts and lib/site.ts.
 const jobs = [
   // Heroes
   { from: "62.jpg", to: "hero/home-facade.jpg", w: 2400 },
-  { from: "15.jpg", to: "hero/hakkimizda.jpg", w: 2400 },
-  { from: "08.jpg", to: "hero/urunler.jpg", w: 2400 },
-  { from: "12.jpg", to: "hero/projeler.jpg", w: 2400 },
   { from: "76.jpg", to: "hero/iletisim.jpg", w: 2400 },
 
-  // About support
-  { from: "15.jpg", to: "about/saha-araci.jpg", w: 1600 },
-
-  // Products
-  { from: "19.jpg", to: "products/aluminyum-pencere.jpg", w: 1600 },
+  // Products that are not byte-identical to a project photo
   { from: "06.jpg", to: "products/aluminyum-kapi.jpg", w: 1600 },
-  { from: "67.jpg", to: "products/aluminyum-cephe.jpg", w: 1600 },
   { from: "40.jpg", to: "products/aluminyum-dograma.jpg", w: 1600 },
-  { from: "03.jpg", to: "products/yaz-kis-bahce.jpg", w: 1600 },
   { from: "11.jpg", to: "products/dusakabin.jpg", w: 1600 },
-  { from: "26.jpg", to: "products/kompozit-kaplama.jpg", w: 1600 },
-  { from: "21.jpg", to: "products/proje-uygulama.jpg", w: 1600 },
 
   // Projects — konut apartman
   { from: "12.jpg", to: "projects/konut-cephe-01.jpg", w: 1800 },

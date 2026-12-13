@@ -4,20 +4,15 @@ import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
-import { getWhatsAppUrl, projects, siteConfig } from "@/lib/site";
+import { buildMetadata } from "@/lib/seo";
+import { getWhatsAppUrl, projects } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Projeler",
-  description: `${siteConfig.name} referans proje ve uygulama portföyü. Seçili uygulama görselleri bu sayfada yer alır.`,
-  alternates: {
-    canonical: "/projeler",
-  },
-  openGraph: {
-    title: `Projeler | ${siteConfig.name}`,
-    description: `${siteConfig.name} uygulama referansları bu sayfada yer alır.`,
-    url: "/projeler",
-  },
-};
+  description:
+    "Öz Alüminyum uygulama görselleri: alüminyum cephe, doğrama, cam çatı ve kompozit kaplama örnekleri.",
+  path: "/projeler",
+});
 
 export default function ProjectsPage() {
   const hasProjects = projects.length > 0;
@@ -28,7 +23,7 @@ export default function ProjectsPage() {
       <PageHero
         eyebrow="Referanslar"
         title="Projeler"
-        description="Uygulama referanslarımızdan seçili örnekler."
+        description="Öz Alüminyum uygulamalarından seçili örnekler."
         heroImage="projeler"
         indexLabel="04 / 05"
       />
@@ -108,35 +103,55 @@ export default function ProjectsPage() {
 
             {rest.length > 0 ? (
               <div className="mt-10 grid gap-10 border-t border-border pt-10 sm:mt-14 sm:grid-cols-2 sm:gap-8 sm:pt-12 lg:gap-12">
-                {rest.map((project, index) => (
-                  <Reveal key={project.id} delayMs={index * 70}>
-                    <article className="portfolio-item group flex min-w-0 flex-col">
-                      <div className="relative aspect-[16/11] overflow-hidden sm:aspect-[4/3]">
-                        <ProjectImage
-                          src={project.image}
-                          alt={`${project.title} görseli`}
-                          className="portfolio-item__media absolute inset-0 size-full"
-                          sizes="(max-width: 640px) 100vw, 50vw"
-                        />
-                      </div>
-                      {project.gallery && project.gallery.length > 0 ? (
-                        <div className="mt-2 grid grid-cols-2 gap-2">
-                          {project.gallery.map((src, gIndex) => (
-                            <div
-                              key={src}
-                              className="relative aspect-[16/11] overflow-hidden"
-                            >
-                              <ProjectImage
-                                src={src}
-                                alt={`${project.title} ek görsel ${gIndex + 1}`}
-                                className="absolute inset-0 size-full"
-                                sizes="(max-width: 640px) 50vw, 25vw"
-                              />
-                            </div>
-                          ))}
+                {rest.map((project, index) => {
+                  const fillsRow = rest.length % 2 === 1 && index === rest.length - 1;
+                  return (
+                  <Reveal
+                    key={project.id}
+                    delayMs={index * 70}
+                    className={fillsRow ? "sm:col-span-2" : undefined}
+                  >
+                    <article
+                      className={`portfolio-item group flex min-w-0 flex-col ${
+                        fillsRow ? "sm:grid sm:grid-cols-2 sm:items-stretch sm:gap-8" : ""
+                      }`}
+                    >
+                      <div className="min-w-0">
+                        <div
+                          className={`relative aspect-[16/11] overflow-hidden sm:aspect-[4/3] ${
+                            fillsRow ? "sm:aspect-auto sm:h-80" : ""
+                          }`}
+                        >
+                          <ProjectImage
+                            src={project.image}
+                            alt={`${project.title} görseli`}
+                            className="portfolio-item__media absolute inset-0 size-full"
+                            sizes="(max-width: 640px) 100vw, 50vw"
+                          />
                         </div>
-                      ) : null}
-                      <div className="flex flex-1 flex-col pt-5 sm:pt-6">
+                        {project.gallery && project.gallery.length > 0 ? (
+                          <div className="mt-2 grid grid-cols-2 gap-2">
+                            {project.gallery.map((src, gIndex) => (
+                              <div
+                                key={src}
+                                className="relative aspect-[16/11] overflow-hidden"
+                              >
+                                <ProjectImage
+                                  src={src}
+                                  alt={`${project.title} ek görsel ${gIndex + 1}`}
+                                  className="absolute inset-0 size-full"
+                                  sizes="(max-width: 640px) 50vw, 25vw"
+                                />
+                              </div>
+                            ))}
+                          </div>
+                        ) : null}
+                      </div>
+                      <div
+                        className={`flex flex-1 flex-col pt-5 sm:pt-6 ${
+                          fillsRow ? "sm:justify-center sm:pt-0" : ""
+                        }`}
+                      >
                         <p className="text-[0.65rem] font-semibold tracking-[0.2em] text-accent uppercase">
                           {project.category}
                         </p>
@@ -149,7 +164,8 @@ export default function ProjectsPage() {
                       </div>
                     </article>
                   </Reveal>
-                ))}
+                  );
+                })}
               </div>
             ) : null}
           </>

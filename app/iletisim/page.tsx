@@ -3,6 +3,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
+import { buildMetadata } from "@/lib/seo";
 import {
   contactInfo,
   getMailtoUrl,
@@ -10,21 +11,11 @@ import {
   siteConfig,
 } from "@/lib/site";
 
-/** Existing Google Maps business listing search (no API key). */
-const mapsBusinessQuery = "Öz Alüminyum, Sırrıpaşa, Derince, Kocaeli";
-
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "İletişim",
-  description: `${siteConfig.name} iletişim: ${contactInfo.phones[0].display}, ${contactInfo.email}. Adres: ${contactInfo.address}`,
-  alternates: {
-    canonical: "/iletisim",
-  },
-  openGraph: {
-    title: `İletişim | ${siteConfig.name}`,
-    description: `Teklif ve bilgi için ${siteConfig.name} ile iletişime geçin. ${contactInfo.address}`,
-    url: "/iletisim",
-  },
-};
+  description: `Öz Alüminyum iletişim: ${contactInfo.phones[0].display}, WhatsApp ve ${contactInfo.email}. ${contactInfo.district} / ${contactInfo.city}.`,
+  path: "/iletisim",
+});
 
 export default function ContactPage() {
   return (
@@ -32,7 +23,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="İletişim"
         title="Bize ulaşın"
-        description="Teklif, teknik bilgi ve ürün danışmanlığı için telefon, WhatsApp veya e-posta."
+        description="Teklif, ölçü ve ürün danışmanlığı için Öz Alüminyum’a telefon, WhatsApp veya e-posta ile ulaşın."
         heroImage="iletisim"
         indexLabel="05 / 05"
       />
@@ -179,7 +170,7 @@ export default function ContactPage() {
             <div className="relative h-[280px] w-full sm:h-[360px] lg:h-[460px]">
               <iframe
                 title={`${siteConfig.name} konum haritası`}
-                src={`https://maps.google.com/maps?q=${encodeURIComponent(mapsBusinessQuery)}&z=17&hl=tr&output=embed`}
+                src={`https://maps.google.com/maps?q=${encodeURIComponent(contactInfo.mapsQuery)}&z=17&hl=tr&output=embed`}
                 className="absolute inset-0 h-full w-full border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -192,7 +183,7 @@ export default function ContactPage() {
               </p>
               <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center">
                 <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsBusinessQuery)}`}
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contactInfo.mapsQuery)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Google Haritalar’da Öz Alüminyum işletme kaydını aç"
@@ -201,7 +192,7 @@ export default function ContactPage() {
                   Haritalar’da aç
                 </a>
                 <a
-                  href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(mapsBusinessQuery)}`}
+                  href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(contactInfo.mapsQuery)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Google Haritalar’da yol tarifi al"

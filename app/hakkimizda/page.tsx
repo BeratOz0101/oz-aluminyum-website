@@ -4,6 +4,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { aboutDetailImage, aboutSupportImage } from "@/lib/media";
+import { buildMetadata } from "@/lib/seo";
 import {
   brandSystems,
   companyAbout,
@@ -12,34 +13,27 @@ import {
   siteConfig,
 } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Hakkımızda",
-  description: `${siteConfig.name}, ${siteConfig.foundedYear}'dan beri ${siteConfig.foundedIn} merkezli alüminyum ve PVC doğrama, cephe ve bahçe sistemleri sunar. ${siteConfig.serviceRegion}'nde kurumsal ve bireysel projelere hizmet verir.`,
-  alternates: {
-    canonical: "/hakkimizda",
-  },
-  openGraph: {
-    title: `Hakkımızda | ${siteConfig.name}`,
-    description: `${siteConfig.name}, ${siteConfig.foundedYear}'dan beri ${siteConfig.foundedIn}'de alüminyum ve PVC sistem çözümleri sunar.`,
-    url: "/hakkimizda",
-  },
-};
+  description: `Öz Alüminyum, ${siteConfig.foundedYear}’da iki kardeş tarafından Kocaeli’de kuruldu. Derince’de alüminyum ve PVC doğrama, cephe ve bahçe sistemleri üretiyoruz.`,
+  path: "/hakkimizda",
+});
 
 export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="Kurumsal"
-        title="Hakkımızda"
-        description={`${siteConfig.foundedYear}'dan beri ${siteConfig.foundedIn} / Derince merkezli; ${siteConfig.serviceRegion}'nde alüminyum ve PVC sistem çözümleri.`}
+        eyebrow="Hakkımızda"
+        title="Öz Alüminyum"
+        description={`${siteConfig.foundedYear}’dan beri Kocaeli Derince’de alüminyum doğrama ve cephe üretiyoruz. İşler ${siteConfig.serviceRegion}’nde.`}
         heroImage="hakkimizda"
         indexLabel="02 / 05"
       />
 
       <Section
         eyebrow="Kimlik"
-        title={`${siteConfig.name} kimdir?`}
-        description={`${siteConfig.customerTypes} için alüminyum ve PVC doğrama odaklı hizmet.`}
+        title="Biz kimiz?"
+        description={`${siteConfig.customerTypes} için alüminyum ve PVC doğrama.`}
       >
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="min-w-0 lg:col-span-7">
@@ -79,7 +73,7 @@ export default function AboutPage() {
         tone="muted"
         eyebrow="Kuruluş"
         title="1999’dan bugüne"
-        description={`${siteConfig.foundedIn} merkezli kuruluş hikâyemiz.`}
+        description="İki kardeşle başlayan, Kocaeli merkezli hikâyemiz."
       >
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-14 lg:items-center">
           <Reveal className="min-w-0 lg:col-span-6">
@@ -107,8 +101,8 @@ export default function AboutPage() {
 
       <Section
         eyebrow="Yaklaşım"
-        title="Çalışma anlayışımız"
-        description="Her projeyi ihtiyaca göre değerlendiren düzenli ve titiz süreç."
+        title="Nasıl çalışıyoruz?"
+        description="Ölçü, imalat ve montaj aynı işin parçası."
       >
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-14 lg:items-center">
           <Reveal className="min-w-0 lg:col-span-6">

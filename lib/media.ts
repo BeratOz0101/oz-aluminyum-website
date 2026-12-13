@@ -46,17 +46,17 @@ export const xrayStages = {
  */
 export const pageHeroImages = {
   hakkimizda: {
-    src: "/images/hero/hakkimizda.jpg",
+    src: "/images/projects/konut-cephe-02.jpg",
     alt: "",
     objectPosition: "center 40%",
   },
   urunler: {
-    src: "/images/hero/urunler.jpg",
+    src: "/images/projects/cam-cati-02.jpg",
     alt: "",
     objectPosition: "center 45%",
   },
   projeler: {
-    src: "/images/hero/projeler.jpg",
+    src: "/images/projects/villa-kompozit-01.jpg",
     alt: "",
     objectPosition: "center 40%",
   },
@@ -69,14 +69,14 @@ export const pageHeroImages = {
 
 export type PageHeroKey = keyof typeof pageHeroImages;
 
-/** Supporting photos for Hakkımızda */
+/** Supporting photos for Hakkımızda. Canonical files shared with project images. */
 export const aboutSupportImage = {
-  src: "/images/about/saha-araci.jpg",
+  src: "/images/projects/konut-cephe-02.jpg",
   alt: "Öz Alüminyum saha aracı",
 } as const;
 
 export const aboutDetailImage = {
-  src: "/images/about/uygulama-detay.jpg",
+  src: "/images/projects/villa-kompozit-01.jpg",
   alt: "Alüminyum ve cam uygulama detayı",
 } as const;
 
@@ -102,27 +102,36 @@ export const homeStripImages = [
   },
 ] as const;
 
-/** Brand assets */
+/** Brand assets derived from the official lockup already in the repo. */
 export const brand = {
   emblem: {
     src: "/images/brand/oz-aluminyum-emblem.png",
-    width: 375,
-    height: 236,
+    width: 338,
+    height: 216,
   },
-  /** Full lockup (emblem + wordmark) — preferred for dark backgrounds */
+  /**
+   * Full lockup for dark backgrounds.
+   * Wordmark and tagline are light so they stay legible on the footer.
+   */
   lockup: {
     src: "/images/brand/oz-aluminyum-lockup.png",
     width: 1011,
     height: 236,
   },
   /**
-   * Same official lockup with black background removed for light surfaces
-   * (header). Colors and proportions unchanged.
+   * Official lockup for light surfaces (header).
+   * Dark wordmark, transparent background.
    */
   lockupHeader: {
     src: "/images/brand/oz-aluminyum-lockup-header.png",
     width: 1011,
     height: 236,
+  },
+  og: {
+    src: "/images/brand/og.jpg",
+    width: 1200,
+    height: 630,
+    alt: "Öz Alüminyum — Kocaeli Derince’de alüminyum ve PVC doğrama",
   },
 } as const;
 

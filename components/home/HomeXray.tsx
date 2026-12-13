@@ -10,15 +10,15 @@ const stages = [
     id: "mimari",
     label: "Mimari",
     hint: "Yapının bütünü",
-    caption: "Yaşam alanlarına değer",
+    caption: "Yapının dış yüzü",
     src: xrayStages.architecture.src,
     objectPosition: xrayStages.architecture.objectPosition,
   },
   {
     id: "sistem",
     label: "Sistem",
-    hint: "Profiller ve çözümler",
-    caption: "Cam ve alüminyum birlikteliği",
+    hint: "Profil ve cam",
+    caption: "Cam ve alüminyum profil",
     src: xrayStages.system.src,
     objectPosition: xrayStages.system.objectPosition,
   },
@@ -26,7 +26,7 @@ const stages = [
     id: "detay",
     label: "Detay",
     hint: "Doğrama odakları",
-    caption: "Kalite detayda saklıdır",
+    caption: "Profil ve birleşim",
     src: xrayStages.detail.src,
     objectPosition: xrayStages.detail.objectPosition,
   },
@@ -110,7 +110,7 @@ export function HomeXray() {
 
   return (
     <section ref={ref} className="relative bg-ink text-white">
-      <div className="sticky top-0 z-0 h-[100svh] overflow-hidden">
+      <div className="sticky top-0 z-0 h-[74svh] overflow-hidden sm:h-[80svh] lg:h-[84svh]">
         {/* Photographic stage */}
         <div className="absolute inset-0">
           {stages.map((stage, index) => {
@@ -308,7 +308,7 @@ export function HomeXray() {
                     >
                       {stage.label}
                     </p>
-                    <p className="mt-1 text-[0.68rem] tracking-[0.04em] text-metal-3 sm:text-[0.72rem]">
+                    <p className="mt-1 text-[0.68rem] tracking-[0.04em] text-white/75 sm:text-[0.72rem]">
                       {stage.hint}
                     </p>
                   </li>
@@ -317,11 +317,11 @@ export function HomeXray() {
             </ol>
 
             <div className="mt-4 hidden items-center justify-between border-t border-white/10 pt-4 sm:flex">
-              <p className="text-[0.58rem] tracking-[0.26em] text-metal-3 uppercase">
+              <p className="text-[0.58rem] tracking-[0.26em] text-white/70 uppercase">
                 {active.caption}
               </p>
-              <p className="text-[0.58rem] tracking-[0.22em] text-metal-3 uppercase">
-                Architecture · System · Detail
+              <p className="text-[0.58rem] tracking-[0.22em] text-white/60 uppercase">
+                Mimari · Sistem · Detay
               </p>
             </div>
           </div>
@@ -332,7 +332,7 @@ export function HomeXray() {
         className={
           reduced
             ? "h-0"
-            : "pointer-events-none h-[130vh] sm:h-[170vh] lg:h-[200vh]"
+            : "pointer-events-none h-[32vh] sm:h-[42vh] lg:h-[48vh]"
         }
         aria-hidden
       />

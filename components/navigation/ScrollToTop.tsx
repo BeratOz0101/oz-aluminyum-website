@@ -68,7 +68,7 @@ export function ScrollToTop() {
       type="button"
       aria-label="Yukarı çık"
       onClick={() => scrollHomeToTop(true)}
-      className={`fixed right-4 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-40 inline-flex size-11 items-center justify-center border border-white/25 bg-ink/80 text-sm text-white shadow-[0_8px_24px_rgba(8,10,14,0.28)] backdrop-blur-[2px] transition-[opacity,transform,border-color,background-color] duration-200 hover:border-white/50 hover:bg-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:right-6 sm:bottom-6 sm:size-12 ${
+      className={`fixed right-4 bottom-6 z-40 hidden size-11 items-center justify-center border border-white/25 bg-ink/80 text-sm text-white shadow-[0_8px_24px_rgba(8,10,14,0.28)] backdrop-blur-[2px] transition-[opacity,transform,border-color,background-color] duration-200 hover:border-white/50 hover:bg-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink lg:inline-flex lg:right-6 lg:size-12 ${
         visible
           ? "pointer-events-auto translate-y-0 opacity-100"
           : "pointer-events-none translate-y-2 opacity-0"

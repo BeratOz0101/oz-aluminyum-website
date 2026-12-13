@@ -4,28 +4,23 @@ import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
-import { getWhatsAppUrl, productCategories, siteConfig } from "@/lib/site";
+import { buildMetadata } from "@/lib/seo";
+import { getWhatsAppUrl, productCategories } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Ürünler",
-  description: `${siteConfig.name} ürün ve hizmetleri: alüminyum pencere ve kapı, PVC doğrama, cephe sistemleri, yaz/kış bahçe, sineklik, duşakabin ve kompozit kaplama.`,
-  alternates: {
-    canonical: "/urunler",
-  },
-  openGraph: {
-    title: `Ürünler | ${siteConfig.name}`,
-    description: `${siteConfig.name} alüminyum ve PVC pencere, kapı, cephe ve bahçe sistemleri.`,
-    url: "/urunler",
-  },
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Alüminyum ve PVC Doğrama",
+  description:
+    "Öz Alüminyum ürünleri: alüminyum pencere ve kapı, PVC doğrama, cephe, yaz/kış bahçe, sineklik, duşakabin ve kompozit kaplama. Kocaeli Derince.",
+  path: "/urunler",
+});
 
 export default function ProductsPage() {
   return (
     <>
       <PageHero
         eyebrow="Katalog"
-        title="Ürünler"
-        description="Alüminyum ve PVC doğrama, cephe, bahçe sistemleri ve tamamlayıcı uygulamalar."
+        title="Alüminyum ve PVC doğrama"
+        description="Öz Alüminyum olarak pencere, kapı, cephe, bahçe sistemleri ve tamamlayıcı uygulamalar üretiyoruz."
         heroImage="urunler"
         indexLabel="03 / 05"
       />

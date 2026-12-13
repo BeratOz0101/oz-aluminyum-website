@@ -168,10 +168,10 @@ body {
   z-index: -1;
   pointer-events: none;
   background: radial-gradient(
-    ellipse 85% 90% at 20% 40%,
-    rgba(8, 10, 14, 0.34) 0%,
-    rgba(8, 10, 14, 0.12) 55%,
-    transparent 78%
+    ellipse 92% 100% at 18% 45%,
+    rgba(8, 10, 14, 0.62) 0%,
+    rgba(8, 10, 14, 0.32) 58%,
+    transparent 84%
   );
 }
 
@@ -189,6 +189,12 @@ body {
   font-size: 0.58rem;
   font-weight: 600;
   text-transform: uppercase;
+}
+
+@media (max-width: 639px) {
+  .home-hero__scroll {
+    display: none;
+  }
 }
 
 .home-hero__scroll-line {
@@ -209,8 +215,8 @@ body {
   background: linear-gradient(
     180deg,
     transparent 0%,
-    rgba(14, 17, 21, 0.35) 55%,
-    rgba(14, 17, 21, 0.92) 100%
+    rgba(242, 240, 236, 0.15) 45%,
+    rgba(242, 240, 236, 0.96) 100%
   );
 }
 

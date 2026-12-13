@@ -2,8 +2,11 @@ import type { Metadata } from "next";
 import { Manrope, Space_Grotesk } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { QuickContact } from "@/components/layout/QuickContact";
 import { ScrollToTop } from "@/components/navigation/ScrollToTop";
-import { getSiteUrl, siteConfig } from "@/lib/site";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { brand } from "@/lib/media";
+import { defaultTitle, getSiteUrl, siteConfig } from "@/lib/site";
 import "./globals.css";
 
 const display = Space_Grotesk({
@@ -23,7 +26,7 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${siteConfig.name} | ${siteConfig.tagline}`,
+    default: defaultTitle,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -48,13 +51,22 @@ export const metadata: Metadata = {
     locale: "tr_TR",
     url: siteUrl,
     siteName: siteConfig.name,
-    title: `${siteConfig.name} | ${siteConfig.tagline}`,
+    title: defaultTitle,
     description: siteConfig.description,
+    images: [
+      {
+        url: brand.og.src,
+        width: brand.og.width,
+        height: brand.og.height,
+        alt: brand.og.alt,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} | ${siteConfig.tagline}`,
+    title: defaultTitle,
     description: siteConfig.description,
+    images: [brand.og.src],
   },
   formatDetection: {
     telephone: false,
@@ -70,6 +82,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${display.variable} ${body.variable} h-full antialiased`}
     >
       <body className="flex min-h-full min-w-0 flex-col overflow-x-clip bg-background font-sans text-foreground">
+        <JsonLd />
         <a
           href="#ana-icerik"
           className="sr-only z-[100] bg-accent px-4 py-3 text-sm font-semibold tracking-wide text-white uppercase outline outline-2 outline-offset-2 outline-white focus:top-3 focus:left-3"
@@ -82,6 +95,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <QuickContact />
       </body>
     </html>
   );
